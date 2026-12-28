@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INOVOSENSE · برنامهٔ ۴۵ روزهٔ اینستاگرام</title>
+<meta name="robots" content="noindex">
+<style>@font-face{font-family:YB;src:url(../fonts/yb300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:YB;src:url(../fonts/yb400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:YB;src:url(../fonts/yb500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:YB;src:url(../fonts/yb700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:YB;src:url(../fonts/yb900.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Jost;src:url(../fonts/jost300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Jost;src:url(../fonts/jost400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Jost;src:url(../fonts/jost500.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--abyss:#020812;--navy:#13294B;--aqua:#8ED3D2;--ice:#EEF7F6;--shine:#D6E87A;--silk:#F2B07E;--smile:#E8706F;--style:#7B3F86}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--abyss)}
+body{font-family:YB,Tahoma,sans-serif;color:#fff;line-height:1.9;-webkit-font-smoothing:antialiased;background:var(--abyss)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.lat{font-family:Jost,sans-serif;direction:ltr;unicode-bidi:isolate}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+#bub{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+main{position:relative;z-index:2}
+.s{position:relative;min-height:100vh;overflow:hidden}
+.eyebrow{font-size:14px;color:var(--acc,var(--aqua));letter-spacing:.02em}
+.lead{font-weight:300;font-size:clamp(17px,1.35vw,20px);line-height:2.05;max-width:36em}
+
+/* top bar */
+.bar{position:fixed;z-index:30;top:0;right:0;left:0;height:64px;display:flex;align-items:center;gap:18px;padding:0 34px;pointer-events:none;transition:color .4s}
+.bar>*{pointer-events:auto}
+.bar .logo img{height:32px;width:auto;transition:filter .4s}
+.bar-t{font-size:13px;opacity:.7}
+body.lt .bar{color:var(--navy)}
+body.lt .bar .logo img{filter:brightness(0) saturate(100%) invert(14%) sepia(37%) saturate(1500%) hue-rotate(196deg)}
+
+/* depth gauge */
+.gauge{position:fixed;z-index:30;left:30px;top:50%;transform:translateY(-50%);height:56vh;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;gap:10px;color:#fff;transition:color .4s}
+body.lt .gauge{color:var(--navy)}
+.g-top,.g-bot{font-size:10.5px;letter-spacing:.32em;opacity:.6}
+.g-line{position:relative;width:1px;background:currentColor;opacity:1}
+.g-line::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.25}
+.g-fill{position:absolute;left:0;right:0;bottom:0;background:var(--aqua);height:0}
+.g-mark{position:absolute;left:50%;width:11px;height:11px;border-radius:50%;background:var(--aqua);transform:translate(-50%,50%);box-shadow:0 0 0 5px rgba(142,211,210,.22);bottom:0}
+.g-val{position:absolute;left:20px;top:50%;transform:translateY(-50%);font-family:Jost,sans-serif;font-size:12px;white-space:nowrap;letter-spacing:.08em;direction:ltr}
+.g-list{position:absolute;left:62px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;opacity:0;transform:translateX(-8px);transition:.3s;pointer-events:none;direction:rtl}
+.gauge:hover .g-list,.gauge:focus-within .g-list{opacity:1;transform:none;pointer-events:auto}
+.g-list a{display:flex;align-items:center;gap:8px;font-size:12.5px;white-space:nowrap;flex-direction:row-reverse;justify-content:flex-end}
+.g-list a i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.4}
+.g-list a.on i{opacity:1;background:var(--aqua)}
+.g-list a span{background:rgba(2,8,18,.7);padding:0 .5rem;border-radius:4px}
+body.lt .g-list a span{background:rgba(255,255,255,.85)}
+
+/* ---------- cover ---------- */
+.cover{background:#000;display:flex;align-items:flex-end}
+.cv-img{position:absolute;inset:0}
+.cv-img img{width:100%;height:100%;object-fit:cover;object-position:62% 40%;transform:scale(1.06);animation:cvz 14s ease-out forwards}
+@keyframes cvz{to{transform:scale(1)}}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--abyss) 2%,rgba(2,8,18,.72) 34%,rgba(2,8,18,.05) 70%),linear-gradient(270deg,rgba(2,8,18,.7),rgba(2,8,18,0) 60%)}
+.cv-in{position:relative;z-index:2;padding:0 8vw 16vh;max-width:1100px}
+.cv-k{font-weight:300;letter-spacing:.62em;font-size:clamp(12px,1vw,15px);color:var(--aqua);text-align:right}
+.cover h1{font-weight:900;font-size:clamp(50px,7.4vw,124px);line-height:1.04;margin-top:1.4rem;letter-spacing:-.01em}
+.cv-brand{font-weight:300;font-size:clamp(22px,3vw,46px);letter-spacing:.42em;margin-top:1.2rem;text-align:right;color:#dbeef2}
+.cv-meta{display:flex;gap:2.4rem;margin-top:2.2rem;font-size:15px;color:#b9cfdb}
+.cv-meta span+span::before{content:"";display:inline-block;width:26px;height:1px;background:currentColor;vertical-align:middle;margin-left:2.4rem;opacity:.6}
+.cv-go{position:absolute;z-index:2;left:50%;bottom:4.5vh;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;color:#cfe3ea}
+.cv-go i{width:1px;height:46px;background:linear-gradient(var(--aqua),transparent);animation:drop 2.2s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- Word headings: rising through the water ---------- */
+#h1{background:linear-gradient(var(--abyss),#041024)}
+#h2{background:linear-gradient(#041024,#071a36)}
+#h3{background:linear-gradient(#071a36,#0b2848)}
+#h4{background:linear-gradient(#0b2848,#10405e)}
+.hd{padding:16vh 9vw 14vh 12vw;display:flex;align-items:center}
+.hd-num{position:absolute;left:4vw;top:6vh;font-weight:300;font-size:clamp(180px,26vw,420px);line-height:.8;color:transparent;-webkit-text-stroke:1px var(--acc);opacity:.22;pointer-events:none}
+.hd-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(36px,6vw,110px);align-items:center;width:100%}
+.hd h2{font-weight:900;font-size:clamp(40px,4.8vw,80px);line-height:1.15;margin-top:.6rem}
+.hd .en{font-weight:300;letter-spacing:.26em;text-transform:uppercase;font-size:clamp(12px,1vw,15px);color:var(--acc);margin-top:.6rem;text-align:right}
+.hd .lead{margin-top:1.6rem;color:#c3d6e3}
+.items{list-style:none;margin-top:2.2rem;max-width:38em}
+.items li{display:grid;grid-template-columns:2.6rem 1fr;column-gap:1.1rem;align-items:baseline;padding:1rem 0;border-top:1px solid rgba(255,255,255,.12);font-size:clamp(16px,1.3vw,19px);line-height:1.9}
+.items li:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
+.items li span{font-size:13px;color:var(--acc);letter-spacing:.06em}
+.docs{margin-top:2.4rem;max-width:38em}
+.docs h4{font-weight:700;font-size:16px;color:var(--acc)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:.8rem}
+.two div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:1rem 1.1rem;backdrop-filter:blur(6px)}
+.two b{font-weight:900;font-size:26px;color:var(--acc);line-height:1}
+.two p{font-weight:300;font-size:14.5px;line-height:1.95;margin-top:.4rem;color:#dbe7ef}
+.hd-vis{display:flex;justify-content:center}
+.fr{position:relative;margin:0}
+.fr::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid var(--acc);opacity:.55;border-radius:4px}
+.fr img,.fr video{position:relative;border-radius:4px;box-shadow:0 50px 120px -30px rgba(0,0,0,.8),0 0 90px -30px var(--acc);object-fit:cover;width:100%}
+.fr.wide{width:100%}.fr.wide video{aspect-ratio:16/9}
+.fr.tall{width:min(320px,80%)}.fr.tall video{aspect-ratio:9/16}
+.fr.port{width:min(420px,90%)}.fr.port img{aspect-ratio:4/5}
+.words{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.words span{font-weight:900;font-size:clamp(56px,7vw,120px);line-height:1.15;color:transparent;-webkit-text-stroke:1.2px var(--acc)}
+.words span:nth-child(2){color:var(--acc);-webkit-text-stroke:0;margin-right:12%}
+.words span:nth-child(3){margin-right:4%}
+
+/* ---------- overall layout ---------- */
+.feed{background:linear-gradient(#10405e 0%,#2b7787 55%,#a9d6d6 100%);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:6vw;padding:16vh 9vw 14vh 12vw;align-items:start}
+.rays{position:absolute;inset:-20% -10% auto -10%;height:120%;background:repeating-conic-gradient(from 180deg at 60% -10%,rgba(255,255,255,.07) 0deg 3deg,transparent 3deg 11deg);mask-image:linear-gradient(#000,transparent 75%);-webkit-mask-image:linear-gradient(#000,transparent 75%);pointer-events:none}
+.fd-head{position:sticky;top:18vh}
+.feed h2{font-weight:900;font-size:clamp(40px,4.6vw,76px);line-height:1.15;margin-top:.6rem}
+.feed .lead{margin-top:1.4rem;color:#e2f0f3}
+.stat{list-style:none;display:flex;gap:2.2rem;margin-top:2.2rem}
+.stat b{display:block;font-weight:900;font-size:clamp(32px,3vw,46px);line-height:1.1}
+.stat li{font-size:13.5px;color:#d3e8ec}
+.phone{position:relative;justify-self:center;width:min(460px,100%);background:#fff;color:#0c1014;border-radius:46px;border:11px solid #05101f;box-shadow:0 60px 140px -40px rgba(2,8,18,.75),0 0 0 1px rgba(255,255,255,.15);overflow:hidden;padding-bottom:10px}
+.pf-top{height:54px;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:16px;border-bottom:1px solid #efefef}
+.pf-prof{display:flex;align-items:center;gap:22px;padding:16px 18px 6px}
+.pf-prof .av{width:78px;height:78px;border-radius:50%;padding:3px;background:conic-gradient(#8ED3D2,#D6E87A,#F2B07E,#E8706F,#7B3F86,#8ED3D2);flex:none}
+.pf-prof .av img{width:100%;height:100%;border-radius:50%;border:3px solid #fff}
+.pf-prof ul{list-style:none;display:flex;flex:1;justify-content:space-around;text-align:center;font-size:12.5px}
+.pf-prof b{display:block;font-size:17px;font-weight:700}
+.pf-bio{padding:4px 18px 12px;font-size:13px;line-height:1.75;display:flex;flex-direction:column}
+.pf-bio b{font-weight:500}
+.pf-tabs{display:flex;border-top:1px solid #efefef}
+.pf-tabs button{flex:1;padding:.6rem 0;font-size:13px;color:#8e8e8e;border-top:1px solid transparent;margin-top:-1px}
+.pf-tabs button.on{color:#0c1014;border-color:#0c1014}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;direction:ltr}
+.t{position:relative;aspect-ratio:4/5;overflow:hidden;background:#0d2342;direction:rtl}
+.t[hidden]{display:none}
+.t>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.t:hover>img{transform:scale(1.05)}
+.t .ic{position:absolute;top:7px;left:7px;width:17px;height:17px;z-index:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.t .ic svg{width:100%;height:100%;fill:#fff}
+.t .dt{position:absolute;left:0;right:0;bottom:0;z-index:2;font-size:10.5px;line-height:21px;text-align:center;color:#fff;background:linear-gradient(transparent,rgba(2,8,18,.75))}
+.t.nt{background:linear-gradient(160deg,#173a63,#06152a)}
+.t .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10%;color:#fff;text-align:center}
+.t .ph img{width:48%}
+.t .ph b{font-size:11px;font-weight:700;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.t .ph i{font-style:normal;font-size:9.5px;opacity:.6}
+
+/* ---------- calendar ---------- */
+.cal{background:linear-gradient(#a9d6d6,#e5f3f2 30%,#f4fbfa);color:var(--navy);padding:14vh 6vw 12vh 9vw}
+.cl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap}
+.cal .eyebrow{color:#2b7787}
+.cal h2{font-weight:900;font-size:clamp(40px,4.6vw,76px);line-height:1.15;margin-top:.4rem}
+.cal .lead{color:#38516d;margin-top:.8rem}
+.mt{display:flex;background:rgba(19,41,75,.08);border-radius:99px;padding:4px}
+.mt button{padding:.45rem 1.6rem;border-radius:99px;font-weight:900;font-size:18px;color:#5a6f88}
+.mt button b{font-weight:500;font-size:12px;margin-right:.3rem}
+.mt button.on{background:var(--navy);color:#fff}
+.cf{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.8rem}
+.cf button{display:inline-flex;align-items:center;gap:.45rem;border:1px solid rgba(19,41,75,.18);border-radius:99px;padding:.15rem .9rem;font-size:13px;background:rgba(255,255,255,.6)}
+.cf button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.cf i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.c-instagram{--c:#13294B}.c-story{--c:#E8706F}.c-blog{--c:#E39A5E}.c-newsletter{--c:#9DB53A}.c-podcast{--c:#3AA7A6}
+.calw{overflow-x:auto;margin-top:1.2rem;padding-bottom:6px}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(128px,1fr));gap:6px;min-width:940px}
+.grid7[hidden]{display:none}
+.wd{font-size:12.5px;color:#5c708a;padding:0 .4rem .2rem}
+.dy{min-height:124px;background:rgba(255,255,255,.82);border-radius:10px;padding:.5rem;display:flex;flex-direction:column;gap:5px;box-shadow:0 1px 0 rgba(19,41,75,.06)}
+.dy.x{background:transparent;box-shadow:none}
+.dn{display:flex;justify-content:space-between;align-items:baseline}
+.dn b{font-weight:900;font-size:19px;line-height:1.2}
+.dn em{font-style:normal;font-size:10.5px;color:#9aa9b8}
+.dy.fr .dn b{color:#C9463F}
+.ev{display:flex;gap:6px;align-items:flex-start;text-align:right;width:100%;background:color-mix(in srgb,var(--c) 9%,#fff);border-right:3px solid var(--c);border-radius:5px;padding:4px 6px;font-size:11.5px;line-height:1.55;transition:transform .2s,background .2s}
+.ev:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--c) 18%,#fff)}
+.ev[hidden]{display:none}
+.ev img{width:30px;aspect-ratio:4/5;object-fit:cover;border-radius:3px;flex:none}
+.ev span{min-width:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ev small{display:block;font-size:10px;color:var(--c);font-weight:700}
+
+/* ---------- next step: reaching the light ---------- */
+.next{background:linear-gradient(#f4fbfa,#fff);color:var(--navy);display:grid;place-items:center;text-align:center}
+.sun{position:absolute;left:50%;top:-30vh;width:120vw;height:90vh;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,255,255,1),rgba(214,240,239,.9) 40%,rgba(142,211,210,.25) 70%,transparent);pointer-events:none}
+.sun::after{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 0%,rgba(142,211,210,.16) 0deg 2deg,transparent 2deg 9deg);mask-image:radial-gradient(closest-side,#000,transparent);-webkit-mask-image:radial-gradient(closest-side,#000,transparent)}
+.nx-in{position:relative}
+.nx-k{font-weight:300;letter-spacing:.18em;font-size:clamp(56px,11vw,190px);line-height:1;color:var(--navy);text-align:center}
+.next h2{font-weight:900;font-size:clamp(34px,4vw,64px);margin-top:1.6rem}
+.nx-sub{font-weight:300;font-size:clamp(18px,1.8vw,26px);color:#3b5675;margin-top:.4rem}
+.camp{background:#fff;color:var(--navy);padding:14vh 9vw 8vh 12vw;--acc:#2b7787}
+.cp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:5vw;align-items:center}
+.camp h2{font-weight:900;font-size:clamp(36px,4vw,66px);line-height:1.2;margin-top:.5rem}
+.camp .lead{margin-top:1.2rem;color:#38516d}
+.core{margin-top:2.2rem;padding:1.2rem 1.4rem;background:var(--navy);color:#fff;border-radius:12px}
+.core small{color:var(--aqua);font-size:13px}
+.core b{display:block;font-weight:900;font-size:clamp(20px,1.9vw,28px);line-height:1.45;margin-top:.2rem}
+.core span{display:block;font-weight:300;color:#cfe3ea;margin-top:.2rem}
+.cine{background:#000;border-radius:10px;overflow:hidden;box-shadow:0 40px 100px -40px rgba(19,41,75,.7)}
+.cine video{width:100%;aspect-ratio:1280/547}
+.tzp{display:flex;gap:.4rem;margin-top:.8rem}
+.tzp button{border:1px solid rgba(19,41,75,.25);border-radius:99px;padding:.1rem 1rem;font-size:13px}
+.tzp button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.media{margin-top:9vh}
+.media h3{font-weight:900;font-size:22px}
+.media ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:1.2rem}
+.media li{background:var(--ice);border-radius:12px;padding:1.2rem 1.1rem 1.3rem;font-size:15.5px;line-height:1.8;font-weight:500}
+.media li b{display:block;font-weight:300;font-size:40px;line-height:1;color:#2b7787;margin-bottom:.9rem;text-align:right}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:3vw;margin-top:6vh;padding-top:2rem;border-top:1px solid rgba(19,41,75,.12)}
+.notes p{font-weight:300;line-height:2.05;color:#38516d}
+.notes b{font-weight:700;color:var(--navy)}
+.end{display:flex;align-items:center;gap:1.4rem;margin-top:12vh;color:#5c708a;font-size:12px;letter-spacing:.32em}
+.end img{height:52px;width:auto}
+
+/* ---------- viewer ---------- */
+.lb{position:fixed;inset:0;z-index:60;display:none;background:rgba(2,8,18,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);align-items:center;justify-content:center}
+.lb.open{display:flex}
+.lb-in{display:flex;flex-direction:column;align-items:center;gap:14px}
+.stage{position:relative;display:flex;align-items:center;justify-content:center}
+.stage .sl{display:none}.stage .sl.on{display:block}
+.stage img,.stage video{max-height:80vh;max-width:min(78vw,1100px);width:auto;height:auto;border-radius:6px;box-shadow:0 40px 120px -30px #000}
+.stage .ph2{width:min(380px,80vw);aspect-ratio:4/5;border-radius:6px;background:linear-gradient(160deg,#173a63,#06152a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px;text-align:center}
+.stage .ph2.v{aspect-ratio:9/16;width:min(320px,70vw)}
+.stage .ph2 img{width:44%;box-shadow:none}
+.stage .ph2 b{font-weight:900;font-size:20px;line-height:1.5}
+.stage .ph2 i{font-style:normal;font-size:13px;opacity:.6}
+.sb{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);color:#0c1014;display:grid;place-items:center;z-index:3}
+.sb svg,.lb-p svg,.lb-n svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4}
+.sb.p{right:12px}.sb.n{left:12px}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:5px;z-index:3}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45)}.dots i.on{background:#fff}
+.lb-cap{text-align:center}
+.lb-cap b{display:block;font-weight:700;font-size:17px}
+.lb-cap span{font-size:13px;color:#a9bfcf}
+.lb-x{position:fixed;top:18px;left:22px;font-size:36px;line-height:1;width:46px;height:46px;color:#fff;z-index:2}
+.lb-p,.lb-n{position:fixed;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;color:#fff}
+.lb-p{right:3vw}.lb-n{left:3vw}
+
+@media (max-width:900px){
+  .gauge{display:none}
+  .hd,.feed,.camp,.cal{padding:12vh 6vw 10vh}
+  .hd-grid,.feed,.cp-grid,.notes{grid-template-columns:1fr}
+  .hd-vis{order:-1}
+  .fd-head{position:static}
+  .two{grid-template-columns:1fr}
+  .media ol{grid-template-columns:1fr 1fr}
+  .stage img,.stage video{max-width:94vw;max-height:70vh}
+  .lb-p,.lb-n{top:auto;bottom:18px;transform:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cv-img img,.cv-go i{animation:none;transform:none}#bub{display:none}}
+</style>
+</head>
+<body>
+<canvas id="bub" aria-hidden="true"></canvas>
+<header class="bar"><a href="#cover" class="logo"><img src="../img/logo_light.png" alt="INOVOSENSE"></a><span class="bar-t"></span></header>
+<nav class="gauge" aria-label="بخش‌ها">
+  <div class="g-top lat">LIGHT</div>
+  <div class="g-line"><div class="g-fill"></div><div class="g-mark"><span class="g-val"></span></div></div>
+  <div class="g-bot lat">DEPTH</div>
+  <div class="g-list"><a href="#h1" data-for="h1"><i></i><span>محتوای ایونت</span></a><a href="#h2" data-for="h2"><i></i><span>محتوای اینستاگرام فعلی</span></a><a href="#h3" data-for="h3"><i></i><span>محتوای به‌روز و مناسبتی</span></a><a href="#h4" data-for="h4"><i></i><span>محتوای «از عمق تا نور»</span></a><a href="#feed" data-for="feed"><i></i><span>لی‌اوت کلی پیج</span></a><a href="#cal" data-for="cal"><i></i><span>تقویم دی و بهمن</span></a><a href="#next" data-for="next"><i></i><span>Next Step</span></a><a href="#camp" data-for="camp"><i></i><span>کمپین شب عید</span></a></div>
+</nav>
+<main>
+<section class="s cover" id="cover" data-depth="400">
+  <div class="cv-img"><img src="../m/kmt_cover.webp" alt=""></div>
+  <div class="cv-in">
+    <p class="cv-k lat">DEPTH TO LIGHT</p>
+    <h1>برنامهٔ ۴۵ روزهٔ<br>اینستاگرام</h1>
+    <p class="cv-brand lat">INOVOSENSE</p>
+    <div class="cv-meta"><span>۱۲ دی تا ۲۶ بهمن ۱۴۰۵</span><span>آژانس تبلیغاتی دیدید</span></div>
+  </div>
+  <a class="cv-go" href="#h1"><span>شروع، از عمق</span><i></i></a>
+</section>
+<section class="s hd" id="h1" data-depth="320" style="--acc:#8ED3D2">
+  <div class="hd-num lat" aria-hidden="true">01</div>
+  <div class="hd-grid">
+    <div class="hd-txt">
+      <p class="eyebrow">سرفصل ۱ از ۴</p>
+      <h2>محتوای ایونت</h2>
+      <p class="en lat">Event content</p>
+      <p class="lead">محتوایی که از ایونت «از عمق تا نور» داریم و هنوز ارزش دیده‌شدن دارد.</p>
+      <ul class="items"><li><span class="lat">1.1</span><p>سخنرانی دکتر ثقفی، در چند محتوا</p></li><li><span class="lat">1.2</span><p>سخنرانی مهندس ربیعی</p></li><li><span class="lat">1.3</span><p>محتواهای بصری از کانسپت «از عمق تا نور»</p></li><li><span class="lat">1.4</span><p>هر محتوایی که ارزش پروموت کردن دارد، وابسته به زمان نیست و بیات نشده است</p></li></ul>
+    </div>
+    <div class="hd-vis"><figure class="fr wide"><video muted loop playsinline poster="../m/d_film_0_p.webp" data-src="../m/d_film_0.mp4"></video></figure></div>
+  </div>
+</section>
+<section class="s hd" id="h2" data-depth="240" style="--acc:#D6E87A">
+  <div class="hd-num lat" aria-hidden="true">02</div>
+  <div class="hd-grid">
+    <div class="hd-txt">
+      <p class="eyebrow">سرفصل ۲ از ۴</p>
+      <h2>محتوای اینستاگرام فعلی</h2>
+      <p class="en lat">One system, one look</p>
+      <p class="lead">سرفصل‌های پیج فعلی استخراج می‌شوند و مناسب‌ها در برنامهٔ تولید قرار می‌گیرند. هدف: همهٔ محتوای فعلی با یک سیستم، یک سبک و یک کیفیت بصری تولید شود.</p>
+      <ul class="items"><li><span class="lat">2.1</span><p>معرفی محصولات فعلی، با دو فرمت و سبک جدید: کارکرد، تکنولوژی، اثربخشی و محتوای انگیزشی</p></li><li><span class="lat">2.2</span><p>تصاویری از کارخانه و فضاهای فنی و تولیدی</p></li><li><span class="lat">2.3</span><p>لایف‌استایل کارکنان و فضاهای اداری و کاری</p></li><li><span class="lat">2.4</span><p>محتوای آموزشی، مستقل یا مشترک با آکادمی</p></li></ul><div class="docs"><h4>محتوای توصیهٔ پزشکان، به دو روش</h4><div class="two"><div><b>۱</b><p>با سبک تصویر و تولید خود پزشکان؛ در پیج خودشان منتشر می‌شود و INOVOSENSE منشن می‌شود.</p></div><div><b>۲</b><p>محتوای یونیک، با کیفیت و جنس تصویر ما و تولید خودمان.</p></div></div></div>
+    </div>
+    <div class="hd-vis"><figure class="fr tall"><video muted loop playsinline poster="../m/p_fam_reel_0_p.webp" data-src="../m/p_fam_reel_0.mp4"></video></figure></div>
+  </div>
+</section>
+<section class="s hd" id="h3" data-depth="160" style="--acc:#F2B07E">
+  <div class="hd-num lat" aria-hidden="true">03</div>
+  <div class="hd-grid">
+    <div class="hd-txt">
+      <p class="eyebrow">سرفصل ۳ از ۴</p>
+      <h2>محتوای به‌روز و مناسبتی</h2>
+      <p class="en lat">Timely & occasions</p>
+      <p class="lead">همهٔ محتواهای مرسوم و روتینی که به روزمره مربوط است.</p>
+      <ul class="items"><li><span class="lat">3.1</span><p>مناسبت‌ها</p></li><li><span class="lat">3.2</span><p>خبرها</p></li><li><span class="lat">3.3</span><p>اطلاعیه‌ها</p></li></ul>
+    </div>
+    <div class="hd-vis"><div class="words" aria-hidden="true"><span>مناسبت</span><span>خبر</span><span>اطلاعیه</span></div></div>
+  </div>
+</section>
+<section class="s hd" id="h4" data-depth="80" style="--acc:#E8706F">
+  <div class="hd-num lat" aria-hidden="true">04</div>
+  <div class="hd-grid">
+    <div class="hd-txt">
+      <p class="eyebrow">سرفصل ۴ از ۴</p>
+      <h2>محتوای «از عمق تا نور»</h2>
+      <p class="en lat">Depth to Light</p>
+      <p class="lead">همهٔ محتواهایی که به نوعی به مفهوم «از عمق تا نور» اشاره دارند.</p>
+      <ul class="items"><li><span class="lat">4.1</span><p>سهمش زیاد نیست؛ به اندازه است</p></li><li><span class="lat">4.2</span><p>از محتوای تصویری ایونت که به این مفهوم اشاره دارد هم استفاده می‌شود</p></li><li><span class="lat">4.3</span><p>ایده‌ها می‌توانند مفهومی و استعاره‌ای باشند، یا به بخش کارکردی مفهوم اشاره کنند: در محصول، در شناخت و …</p></li></ul>
+    </div>
+    <div class="hd-vis"><figure class="fr port"><img src="../m/d_twelve_0.webp" alt=""></figure></div>
+  </div>
+</section>
+<section class="s feed" id="feed" data-depth="40">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="fd-head">
+    <p class="eyebrow">لی‌اوت</p>
+    <h2>لی‌اوت کلی پیج</h2>
+    <p class="lead">۱۸ پست از ۱۲ دی تا ۲۶ بهمن، مثل خود اینستاگرام: پست اول پایین سمت راست، جدیدترین بالا. روی هر پست بزنید؛ کروسل ورق می‌خورد و ویدیو پخش می‌شود.</p>
+    <ul class="stat"><li><b>۱۸</b>پست</li><li><b>۱۲</b>ریل</li><li><b>۵</b>کروسل</li><li><b>۱۱</b>آماده</li></ul>
+  </div>
+  <div class="phone">
+    <div class="pf-top"><span class="lat">inovosense</span></div>
+    <div class="pf-prof">
+      <div class="av"><img src="../img/ig_avatar.webp" alt=""></div>
+      <ul><li><b>۱۸</b>پست</li><li><b>۱۲</b>ریل</li><li><b>۵</b>کروسل</li></ul>
+    </div>
+    <div class="pf-bio"><b class="lat">INOVOSENSE | Depth to Light</b><span>خانوادهٔ پنج ژل هیالورونیک اسید</span><span>برای انتخاب درست، از پزشکت بپرس.</span></div>
+    <nav class="pf-tabs"><button class="on" data-f="all">همه</button><button data-f="reel">ریلز</button><button data-f="carousel">کروسل</button></nav>
+    <div class="grid"><button class="t nt" data-id="journey" data-ctx="feed" data-f="carousel" aria-label="پست اسلایدی: Your Journey"><span class="ph"><img src="../img/logo_light.png" alt=""><b>پست اسلایدی: Your Journey</b><i>کروسل · در حال تولید</i></span><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h11a3 3 0 0 1 3 3v11h-2V6a1 1 0 0 0-1-1H7z"/><rect x="3" y="7" width="14" height="14" rx="2.5"/></svg></span><span class="dt">۲۶ بهمن</span></button><button class="t nt" data-id="photowall" data-ctx="feed" data-f="reel" aria-label="ریل: شما بخشی از این شکوفایی هستید"><span class="ph"><img src="../img/logo_light.png" alt=""><b>ریل: شما بخشی از این شکوفایی هستید</b><i>ریل · در حال تولید</i></span><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dt">۲۴ بهمن</span></button><button class="t" data-id="p_silk_r" data-ctx="feed" data-f="reel" aria-label="SILK: ریل معرفی محصول و تأثیر روی پوست"><img src="../m/p_silk_r_t.webp" alt="" loading="lazy"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dt">۲۱ بهمن</span></button><button class="t" data-id="d_twelve" data-ctx="feed" data-f="carousel" aria-label="پست اسلایدی مفهومی: دوازده قاب، از عمق تا نور"><img src="../m/d_twelve_t.webp" alt="" loading="lazy"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h11a3 3 0 0 1 3 3v11h-2V6a1 1 0 0 0-1-1H7z"/><rect x="3" y="7" width="14" height="14" rx="2.5"/></svg></span><span class="dt">۱۹ بهمن</span></button><button class="t nt" data-id="saghafi_motion" data-ctx="feed" data-f="reel" aria-label="موشن پروپوزال دکتر ثقفی"><span class="ph"><img src="../img/logo_light.png" alt=""><b>موشن پروپوزال دکتر ثقفی</b><i>ریل · در حال تولید</i></span><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dt">۱۷ بهمن</span></button><button class="t" data-id="bloom" data-ctx="feed" data-f="reel" aria-label="ویدیو ایونت و شکوفایی"><img src="../m/kmt_bloom.webp" alt="" loading="lazy"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dt">۱۴ بهمن</span></button><button class="t" data-id="s_story" data-ctx="feed" data-f="carousel" aria-label="پست اسلایدی: از DNA سلمون تا ویال"><img src="../m/s_story_t.webp" alt="" loading="lazy"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h11a3 3 0 0 1 3 3v11h-2V6a1 1 0 0 0-1-1H7z"/><rect x="3" y="7" width="14" height="14" rx="2.5"/></svg></span><span class="dt">۱۲ بهمن</span></button><button class="t" data-id="i_rnd" data-ctx="feed" data-f="reel" aria-label="ریل آزمایشگاه و پروسهٔ ساخت محصولات"><img src="../m/i_rnd_t.webp" alt="" loading="lazy"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dt">۱۰ بهمن</span></button><button class="t nt" data-id="iman1" data-ctx="feed" data-f="reel" aria-label="ریل هوش مصنوعی (ساخت ایمان)"><span class="ph"><img src="../img/logo_light.png" alt=""><b>ریل هوش مصنوعی (ساخت ایمان)</b><i>ریل · در حال تولید</i></span><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dt">۷ بهمن</span></button><button class="t" data-id="d_beyond" data-ctx="feed" data-f="post" aria-label="پست تک‌اسلاید: فراتر از سطح"><img src="../m/d_beyond_t.webp" alt="" loading="lazy"><span class="ic"></span><span class="dt">۵ بهمن</span></button><button class="t nt" data-id="saghafi2" data-ctx="feed" data-f="reel" aria-label="ویدیو ریل شماره ۲ دکتر ثقفی (پرزنتیشن ایونت)"><span class="ph"><img src="../img/logo_light.png" alt=""><b>ویدیو ریل شماره ۲ دکتر ثقفی (پرزنتیشن ایونت)</b><i>ریل · در حال تولید</i></span><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dt">۳ بهمن</span></button><button class="t" data-id="p_shine_r" data-ctx="feed" data-f="reel" aria-label="SHINE: ریل معرفی محصول و تأثیر روی لایهٔ پوست"><img src="../m/p_shine_r_t.webp" alt="" loading="lazy"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dt">۳۰ دی</span></button><button class="t" data-id="d_brand" data-ctx="feed" data-f="carousel" aria-label="پست اسلایدی: از عمق تا نور"><img src="../m/d_brand_t.webp" alt="" loading="lazy"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h11a3 3 0 0 1 3 3v11h-2V6a1 1 0 0 0-1-1H7z"/><rect x="3" y="7" width="14" height="14" rx="2.5"/></svg></span><span class="dt">۲۸ دی</span></button><button class="t nt" data-id="rabiei1" data-ctx="feed" data-f="reel" aria-label="ویدیو ریل مهندس ربیعی (پرزنتیشن ایونت)"><span class="ph"><img src="../img/logo_light.png" alt=""><b>ویدیو ریل مهندس ربیعی (پرزنتیشن ایونت)</b><i>ریل · در حال تولید</i></span><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dt">۲۶ دی</span></button><button class="t" data-id="brandfilm" data-ctx="feed" data-f="reel" aria-label="فیلم برند: از عمق تا نور"><img src="../m/d_film_t.webp" alt="" loading="lazy"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dt">۲۳ دی</span></button><button class="t" data-id="p_fam_reel" data-ctx="feed" data-f="reel" aria-label="معرفی خانوادهٔ پنج ژل"><img src="../m/p_fam_reel_t.webp" alt="" loading="lazy"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dt">۱۴ دی</span></button><button class="t" data-id="s_101" data-ctx="feed" data-f="carousel" aria-label="پست اسلایدی: داخل یک ژل چیست؟"><img src="../m/s_101_t.webp" alt="" loading="lazy"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h11a3 3 0 0 1 3 3v11h-2V6a1 1 0 0 0-1-1H7z"/><rect x="3" y="7" width="14" height="14" rx="2.5"/></svg></span><span class="dt">۱۳ دی</span></button><button class="t nt" data-id="d_film" data-ctx="feed" data-f="reel" aria-label="ویدیو ریل شماره ۱ دکتر ثقفی (پرزنتیشن ایونت)"><span class="ph"><img src="../img/logo_light.png" alt=""><b>ویدیو ریل شماره ۱ دکتر ثقفی (پرزنتیشن ایونت)</b><i>ریل · در حال تولید</i></span><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dt">۱۲ دی</span></button></div>
+  </div>
+</section>
+<section class="s cal" id="cal" data-depth="10">
+  <div class="cl-head">
+    <div><p class="eyebrow">تقویم</p><h2>تقویم انتشار</h2><p class="lead">۱۲ دی تا ۲۶ بهمن؛ ۳۲ محتوا، هر کدام در روز خودش با فرمت و ساعت انتشار.</p></div>
+    <div class="mt"><button class="on" data-m="dey">دی <b>۱۱</b></button><button data-m="bahman">بهمن <b>۲۱</b></button></div>
+  </div>
+  <div class="cf"><button class="on" data-f="all">همه <b>۳۲</b></button><button data-f="instagram"><i class="c-instagram"></i>اینستاگرام <b>۱۸</b></button><button data-f="story"><i class="c-story"></i>استوری <b>۶</b></button><button data-f="blog"><i class="c-blog"></i>بلاگ <b>۶</b></button><button data-f="newsletter"><i class="c-newsletter"></i>خبرنامه <b>۱</b></button><button data-f="podcast"><i class="c-podcast"></i>پادکست <b>۱</b></button></div>
+  <div class="calw"><div class="grid7" data-m="dey"><div class="wd">شنبه</div><div class="wd">یکشنبه</div><div class="wd">دوشنبه</div><div class="wd">سه‌شنبه</div><div class="wd">چهارشنبه</div><div class="wd">پنجشنبه</div><div class="wd">جمعه</div><div class="dy"><div class="dn"><b>۱۲</b><em class="lat">2 Jan</em></div><button class="ev c-story" data-open="st01" data-ch="story"><span><small>استوری · مجموعه استوری · ۲۰:۰۰</small>استوری آغاز: همه‌چیز از عمق آغاز شد</span></button><button class="ev c-instagram" data-open="d_film" data-ch="instagram"><span><small>اینستاگرام · ریل · ۲۱:۰۰</small>ویدیو ریل شماره ۱ دکتر ثقفی (پرزنتیشن ایونت)</span></button></div><div class="dy"><div class="dn"><b>۱۳</b><em class="lat">3 Jan</em></div><button class="ev c-instagram" data-open="s_101" data-ch="instagram"><img src="../m/s_101_t.webp" alt="" loading="lazy"><span><small>اینستاگرام · کروسل · ۲۰:۳۰</small>پست اسلایدی: داخل یک ژل چیست؟</span></button></div><div class="dy"><div class="dn"><b>۱۴</b><em class="lat">4 Jan</em></div><button class="ev c-instagram" data-open="p_fam_reel" data-ch="instagram"><img src="../m/p_fam_reel_t.webp" alt="" loading="lazy"><span><small>اینستاگرام · ریل · ۲۱:۰۰</small>معرفی خانوادهٔ پنج ژل</span></button></div><div class="dy"><div class="dn"><b>۱۵</b><em class="lat">5 Jan</em></div></div><div class="dy"><div class="dn"><b>۱۶</b><em class="lat">6 Jan</em></div></div><div class="dy"><div class="dn"><b>۱۷</b><em class="lat">7 Jan</em></div></div><div class="dy fr"><div class="dn"><b>۱۸</b><em class="lat">8 Jan</em></div></div><div class="dy"><div class="dn"><b>۱۹</b><em class="lat">9 Jan</em></div></div><div class="dy"><div class="dn"><b>۲۰</b><em class="lat">10 Jan</em></div></div><div class="dy"><div class="dn"><b>۲۱</b><em class="lat">11 Jan</em></div></div><div class="dy"><div class="dn"><b>۲۲</b><em class="lat">12 Jan</em></div></div><div class="dy"><div class="dn"><b>۲۳</b><em class="lat">13 Jan</em></div><button class="ev c-blog" data-open="bl01" data-ch="blog"><span><small>بلاگ · متن و مقاله · ۱۰:۰۰</small>هیالورونیک اسید چیست و در پوست چه می‌کند؟</span></button><button class="ev c-instagram" data-open="brandfilm" data-ch="instagram"><img src="../m/d_film_t.webp" alt="" loading="lazy"><span><small>اینستاگرام · ریل · ۲۱:۰۰</small>فیلم برند: از عمق تا نور</span></button></div><div class="dy"><div class="dn"><b>۲۴</b><em class="lat">14 Jan</em></div></div><div class="dy fr"><div class="dn"><b>۲۵</b><em class="lat">15 Jan</em></div></div><div class="dy"><div class="dn"><b>۲۶</b><em class="lat">16 Jan</em></div><button class="ev c-story" data-open="st02" data-ch="story"><span><small>استوری · مجموعه استوری · ۲۰:۰۰</small>استوری ایونت: عبور از تونل</span></button><button class="ev c-instagram" data-open="rabiei1" data-ch="instagram"><span><small>اینستاگرام · ریل · ۲۱:۰۰</small>ویدیو ریل مهندس ربیعی (پرزنتیشن ایونت)</span></button></div><div class="dy"><div class="dn"><b>۲۷</b><em class="lat">17 Jan</em></div><button class="ev c-blog" data-open="bl02" data-ch="blog"><span><small>بلاگ · متن و مقاله · ۱۰:۰۰</small>پیش از مشاورهٔ زیبایی چه بپرسیم؟</span></button></div><div class="dy"><div class="dn"><b>۲۸</b><em class="lat">18 Jan</em></div><button class="ev c-instagram" data-open="d_brand" data-ch="instagram"><img src="../m/d_brand_t.webp" alt="" loading="lazy"><span><small>اینستاگرام · کروسل · ۲۰:۳۰</small>پست اسلایدی: از عمق تا نور</span></button></div><div class="dy"><div class="dn"><b>۲۹</b><em class="lat">19 Jan</em></div></div><div class="dy"><div class="dn"><b>۳۰</b><em class="lat">20 Jan</em></div><button class="ev c-instagram" data-open="p_shine_r" data-ch="instagram"><img src="../m/p_shine_r_t.webp" alt="" loading="lazy"><span><small>اینستاگرام · ریل · ۲۱:۰۰</small>SHINE: ریل معرفی محصول و تأثیر روی لایهٔ پوست</span></button></div><div class="dy x"></div><div class="dy x"></div></div><div class="grid7" data-m="bahman" hidden><div class="wd">شنبه</div><div class="wd">یکشنبه</div><div class="wd">دوشنبه</div><div class="wd">سه‌شنبه</div><div class="wd">چهارشنبه</div><div class="wd">پنجشنبه</div><div class="wd">جمعه</div><div class="dy x"></div><div class="dy x"></div><div class="dy x"></div><div class="dy x"></div><div class="dy x"></div><div class="dy"><div class="dn"><b>۱</b><em class="lat">21 Jan</em></div><button class="ev c-newsletter" data-open="nl01" data-ch="newsletter"><span><small>خبرنامه · ایمیل · ۰۹:۰۰</small>خبرنامهٔ ۱: شروع سفر</span></button></div><div class="dy fr"><div class="dn"><b>۲</b><em class="lat">22 Jan</em></div></div><div class="dy"><div class="dn"><b>۳</b><em class="lat">23 Jan</em></div><button class="ev c-instagram" data-open="saghafi2" data-ch="instagram"><span><small>اینستاگرام · ریل · ۱۳:۰۰</small>ویدیو ریل شماره ۲ دکتر ثقفی (پرزنتیشن ایونت)</span></button><button class="ev c-story" data-open="st03" data-ch="story"><span><small>استوری · مجموعه استوری · ۲۰:۰۰</small>استوری ایونت: اتاق چترهای دریایی</span></button></div><div class="dy fr"><div class="dn"><b>۴</b><em class="lat">24 Jan</em></div><button class="ev c-blog" data-open="bl03" data-ch="blog"><span><small>بلاگ · متن و مقاله · ۱۰:۰۰</small>چرا «از عمق تا نور»؟ از DNA سلمون تا لایه‌های پوست</span></button></div><div class="dy"><div class="dn"><b>۵</b><em class="lat">25 Jan</em></div><button class="ev c-instagram" data-open="d_beyond" data-ch="instagram"><img src="../m/d_beyond_t.webp" alt="" loading="lazy"><span><small>اینستاگرام · پست · ۲۰:۳۰</small>پست تک‌اسلاید: فراتر از سطح</span></button></div><div class="dy"><div class="dn"><b>۶</b><em class="lat">26 Jan</em></div></div><div class="dy"><div class="dn"><b>۷</b><em class="lat">27 Jan</em></div><button class="ev c-podcast" data-open="po01" data-ch="podcast"><span><small>پادکست · قسمت صوتی · ۰۸:۰۰</small>پادکست ۱: نگاه پیش از دست</span></button><button class="ev c-instagram" data-open="iman1" data-ch="instagram"><span><small>اینستاگرام · ریل · ۲۱:۰۰</small>ریل هوش مصنوعی (ساخت ایمان)</span></button></div><div class="dy"><div class="dn"><b>۸</b><em class="lat">28 Jan</em></div></div><div class="dy fr"><div class="dn"><b>۹</b><em class="lat">29 Jan</em></div></div><div class="dy"><div class="dn"><b>۱۰</b><em class="lat">30 Jan</em></div><button class="ev c-story" data-open="st04" data-ch="story"><span><small>استوری · مجموعه استوری · ۲۰:۰۰</small>پنج ژل در پنج جمله</span></button><button class="ev c-instagram" data-open="i_rnd" data-ch="instagram"><img src="../m/i_rnd_t.webp" alt="" loading="lazy"><span><small>اینستاگرام · ریل · ۲۱:۰۰</small>ریل آزمایشگاه و پروسهٔ ساخت محصولات</span></button></div><div class="dy"><div class="dn"><b>۱۱</b><em class="lat">31 Jan</em></div><button class="ev c-blog" data-open="bl04" data-ch="blog"><span><small>بلاگ · متن و مقاله · ۱۰:۰۰</small>تفاوت ژل‌های هیالورونیک اسید در چیست؟</span></button></div><div class="dy"><div class="dn"><b>۱۲</b><em class="lat">1 Feb</em></div><button class="ev c-instagram" data-open="s_story" data-ch="instagram"><img src="../m/s_story_t.webp" alt="" loading="lazy"><span><small>اینستاگرام · کروسل · ۲۰:۳۰</small>پست اسلایدی: از DNA سلمون تا ویال</span></button></div><div class="dy"><div class="dn"><b>۱۳</b><em class="lat">2 Feb</em></div></div><div class="dy"><div class="dn"><b>۱۴</b><em class="lat">3 Feb</em></div><button class="ev c-instagram" data-open="bloom" data-ch="instagram"><img src="../m/kmt_bloom.webp" alt="" loading="lazy"><span><small>اینستاگرام · ریل · ۲۱:۰۰</small>ویدیو ایونت و شکوفایی</span></button></div><div class="dy"><div class="dn"><b>۱۵</b><em class="lat">4 Feb</em></div></div><div class="dy fr"><div class="dn"><b>۱۶</b><em class="lat">5 Feb</em></div></div><div class="dy"><div class="dn"><b>۱۷</b><em class="lat">6 Feb</em></div><button class="ev c-story" data-open="st05" data-ch="story"><span><small>استوری · مجموعه استوری · ۲۰:۰۰</small>استوری ایونت: سالن محصولات</span></button><button class="ev c-instagram" data-open="saghafi_motion" data-ch="instagram"><span><small>اینستاگرام · ریل · ۲۱:۰۰</small>موشن پروپوزال دکتر ثقفی</span></button></div><div class="dy"><div class="dn"><b>۱۸</b><em class="lat">7 Feb</em></div><button class="ev c-blog" data-open="bl05" data-ch="blog"><span><small>بلاگ · متن و مقاله · ۱۰:۰۰</small>لایه‌های پوست به زبان ساده</span></button></div><div class="dy"><div class="dn"><b>۱۹</b><em class="lat">8 Feb</em></div><button class="ev c-instagram" data-open="d_twelve" data-ch="instagram"><img src="../m/d_twelve_t.webp" alt="" loading="lazy"><span><small>اینستاگرام · کروسل · ۲۱:۳۰</small>پست اسلایدی مفهومی: دوازده قاب، از عمق تا نور</span></button></div><div class="dy"><div class="dn"><b>۲۰</b><em class="lat">9 Feb</em></div></div><div class="dy"><div class="dn"><b>۲۱</b><em class="lat">10 Feb</em></div><button class="ev c-instagram" data-open="p_silk_r" data-ch="instagram"><img src="../m/p_silk_r_t.webp" alt="" loading="lazy"><span><small>اینستاگرام · ریل · ۲۱:۳۰</small>SILK: ریل معرفی محصول و تأثیر روی پوست</span></button></div><div class="dy fr"><div class="dn"><b>۲۲</b><em class="lat">11 Feb</em></div></div><div class="dy fr"><div class="dn"><b>۲۳</b><em class="lat">12 Feb</em></div></div><div class="dy"><div class="dn"><b>۲۴</b><em class="lat">13 Feb</em></div><button class="ev c-instagram" data-open="photowall" data-ch="instagram"><span><small>اینستاگرام · ریل · ۲۱:۳۰</small>ریل: شما بخشی از این شکوفایی هستید</span></button><button class="ev c-story" data-open="st06" data-ch="story"><span><small>استوری · مجموعه استوری · ۲۲:۳۰</small>استوری ایونت: شام زیر آب</span></button></div><div class="dy"><div class="dn"><b>۲۵</b><em class="lat">14 Feb</em></div><button class="ev c-blog" data-open="bl06" data-ch="blog"><span><small>بلاگ · متن و مقاله · ۱۰:۰۰</small>مراقبت از پوست در ماه رمضان</span></button></div><div class="dy"><div class="dn"><b>۲۶</b><em class="lat">15 Feb</em></div><button class="ev c-instagram" data-open="journey" data-ch="instagram"><span><small>اینستاگرام · کروسل · ۲۱:۳۰</small>پست اسلایدی: Your Journey</span></button></div><div class="dy"><div class="dn"><b>۲۷</b><em class="lat">16 Feb</em></div></div><div class="dy"><div class="dn"><b>۲۸</b><em class="lat">17 Feb</em></div></div><div class="dy"><div class="dn"><b>۲۹</b><em class="lat">18 Feb</em></div></div><div class="dy fr"><div class="dn"><b>۳۰</b><em class="lat">19 Feb</em></div></div></div></div>
+</section>
+<section class="s next" id="next" data-depth="0">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="nx-in">
+    <p class="lat nx-k">NEXT STEP</p>
+    <h2>قدم بعدی</h2>
+    <p class="nx-sub">کمپین ارتباطی دیجیتال شب عید</p>
+  </div>
+</section>
+<section class="s camp" id="camp" data-depth="0">
+  <div class="cp-grid">
+    <div class="cp-txt">
+      <p class="eyebrow">قدم بعدی</p>
+      <h2>کمپین ارتباطی دیجیتال شب عید</h2>
+      <p class="lead">پیشنهاد اصلی: یک کمپین دست‌کم دیجیتال، که با تابلوهای دیزین، ایده‌های میدانی و هم‌زمانی با برنامه‌های فروش، قابل توسعه به یک کمپین IMC است.</p>
+      <div class="core"><small>ایدهٔ محوری و محتوای اصلی</small><b>تیزر تبلیغاتی محصولات با مدل‌ها</b><span>همان تیزری که در ایونت نمایش داده شد.</span></div>
+    </div>
+    <div class="cp-vid">
+      <div class="cine"><video id="tz" muted loop playsinline controls poster="../m/c_t1_0_p.webp" data-src="../m/c_t1_0.mp4"></video></div>
+      <div class="tzp"><button class="on" data-v="c_t1">قسمت ۱</button><button data-v="c_t2">قسمت ۲</button><button data-v="c_t3">قسمت ۳</button></div>
+    </div>
+  </div>
+  <div class="media">
+    <h3>رسانه‌های پیشنهادی</h3>
+    <ol><li><b class="lat">01</b>شبکه‌های اجتماعی مرتبط و مناسب</li><li><b class="lat">02</b>اینفلوئنسرهای مرتبط و مناسب</li><li><b class="lat">03</b>کانال‌ها یا وبسایت‌های مرتبط و مناسب</li><li><b class="lat">04</b>تابلوهای محیطی در منطقهٔ دیزین</li><li><b class="lat">05</b>اقدامات میدانی در منطقهٔ دیزین</li></ol>
+  </div>
+  <div class="notes">
+    <p><b>هم‌زمانی با فروش.</b> اگر کمپین با برنامه‌های تیم فروش هم‌زمان شود، که باید از آن‌ها مطلع شویم، ایده و رسانه‌ها می‌توانند به مواردی مثل پروموشن هم برسند.</p>
+    <p><b>بعد از تأیید اولیه.</b> همهٔ اجزای کمپین، یعنی شعار، ویژوال‌ها، محتواها و رسانه‌ها، طراحی و تدوین می‌شود.</p>
+  </div>
+  <footer class="end"><img src="../img/logo_dark.png" alt="INOVOSENSE"><span class="lat">DEPTH TO LIGHT</span></footer>
+</section>
+</main>
+<div class="lb" role="dialog" aria-modal="true" aria-label="نمایش پست">
+  <button class="lb-x" aria-label="بستن">×</button>
+  <button class="lb-p" aria-label="پست قبل"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="lb-n" aria-label="پست بعد"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="lb-in"><div class="stage"></div><div class="lb-cap"></div></div>
+</div>
+<script>
+const CAL={"st01": {"t": "استوری آغاز: همه‌چیز از عمق آغاز شد", "ch": "استوری", "fm": "مجموعه استوری", "f": "story", "jd": "۱۲ دی، شنبه", "tm": "۲۰:۰۰", "cap": "قاب ۱: همه‌چیز از عمق آغاز شد.\nقاب ۲: از DNA سلمون، تا دانشی برای پوست.\nقاب ۳: پوست، مثل اقیانوس، لایه‌لایه است.\nقاب ۴: و روشنی، روی سطح دیده می‌شود.\nقاب ۵: INOVOSENSE. از عمق تا نور.", "tags": "", "vis": "۱) دریای تاریک، بدون لوگو، فقط صدای آب ۲) عبور آرام سلمون و تبدیل خط بدنش به رشتهٔ DNA ۳) برش لایه‌های آب که به لایه‌های پوست تبدیل می‌شود ۴) بالا آمدن دوربین به‌سوی سطح روشن ۵) لوگو؛ یک ساعت بعد، اولین ریل در پیج. هر قاب یک جمله؛ حرکت آرام، بدون استیکر شلوغ و کوییز.", "sto": "", "go": "آگاهی", "ow": "آژانس", "st": "برنامه‌ریزی‌شده", "sl": []}, "d_film": {"t": "ویدیو ریل شماره ۱ دکتر ثقفی (پرزنتیشن ایونت)", "ch": "اینستاگرام", "fm": "ریل", "f": "reel", "jd": "۱۲ دی، شنبه", "tm": "۲۱:۰۰", "cap": "[جملهٔ کلیدی این بخش، از زبان دکتر ثقفی]\n\nداستان INOVOSENSE از DNA سلمون آغاز می‌شود.\nبخش اول از پرزنتیشن دکتر ثقفی در ایونت Inovolife.\n\nINOVOSENSE | Depth to Light", "tags": "#INOVOSENSE #Inovolife #DepthToLight #اینووسنس #دکتر_ثقفی #پزشکی_زیبایی #جامعه_پزشکی", "vis": "ریل عمودی ۹:۱۶ از فیلم پرزنتیشن حدوداً ۳۰ دقیقه‌ای؛ ۴۵ تا ۹۰ ثانیه، یک ایدهٔ کامل. این بخش باید برای کسی که در ایونت نبوده هم روشن باشد.\nشروع: قوی‌ترین جملهٔ این بخش در سه ثانیهٔ اول، بدون مقدمه و سلام. سپس توضیح کوتاه، و پایان روی یک جملهٔ جمع‌بندی.\nتدوین: قاب روی دکتر ثقفی، با چند برش کوتاه از اسلایدها و واکنش سالن. زیرنویس فارسی کامل، نام و تخصص در شروع، صدای تمیز صحنه.\nکاور: تصویر دکتر ثقفی روی صحنه، یک جملهٔ کوتاه و شمارهٔ ۱ از ۳.", "sto": "یک قاب ثابت از فیلم با جملهٔ «همه‌چیز از عمق آغاز شد» و لینک به ریل.", "go": "آگاهی", "ow": "تیم تصویر و آژانس", "st": "نیاز به تولید", "sl": []}, "s_101": {"t": "پست اسلایدی: داخل یک ژل چیست؟", "ch": "اینستاگرام", "fm": "کروسل", "f": "carousel", "jd": "۱۳ دی، یکشنبه", "tm": "۲۰:۳۰", "cap": "INOVOSENSE 101\nداخل هر ژل، مولکولی است که پوستت از پیش می‌شناسد: هیالورونیک اسید.\nقندی طبیعی که آب را در پوست نگه می‌دارد.\nآشنا برای بدن. دقیق در دست پزشک.", "tags": "#INOVOSENSE #DepthToLight #اینووسنس #علم_زیبایی #هیالورونیک_اسید #پوست", "vis": "همان سه اسلاید پروپوزال، با همین ترتیب و متن:\n۱) What’s inside an INOVOSENSE gel?\n۲) Every INOVOSENSE gel is made with hyaluronic acid (HA), a sugar your skin already knows. Five gels. Five textures. One family\n۳) One family. Five gels: هر پنج جعبه با نام و کاربرد", "sto": "اسلاید اول، با جملهٔ «مولکولی که پوستت از پیش می‌شناسد» و لینک به پست.", "go": "آموزش", "ow": "تحقیق و توسعه، سپس آژانس", "st": "طرح اولیه آماده", "sl": [{"k": "i", "s": "s_101_0.webp", "w": 1008, "h": 1350}, {"k": "i", "s": "s_101_1.webp", "w": 1008, "h": 1350}, {"k": "i", "s": "s_101_2.webp", "w": 1008, "h": 1350}]}, "p_fam_reel": {"t": "معرفی خانوادهٔ پنج ژل", "ch": "اینستاگرام", "fm": "ریل", "f": "reel", "jd": "۱۴ دی، دوشنبه", "tm": "۲۱:۰۰", "cap": "پنج ژل. یک خانواده.\nSHINE، SILK، SMILE، STYLE، SHAPE.\nهر کدام با بافتی متفاوت، برای لایه‌ای متفاوت از پوست.\nچهرهٔ تو منحصربه‌فرد است؛ انتخابت هم باید همین‌طور باشد.\nاز پزشکت بپرس.", "tags": "#INOVOSENSE #DepthToLight #اینووسنس #هیالورونیک_اسید #فیلر #زیبایی_پوست #از_پزشکت_بپرس", "vis": "پنج جعبه پشت سر هم با رنگ خودشان؛ برای هر کدام یک کلمه: درخشش، لب، خنده، حجم، ساختار. قاب پایانی: «از پزشکت بپرس». پین شود.", "sto": "پنج استوری با پنج رنگ و استیکر نظرسنجی «کدام رنگ به تو نزدیک‌تر است؟»", "go": "آگاهی", "ow": "تیم محصول و آژانس", "st": "طرح اولیه آماده", "sl": [{"k": "v", "s": "p_fam_reel_0.mp4", "p": "p_fam_reel_0_p.webp", "w": 720, "h": 1280, "a": false}]}, "bl01": {"t": "هیالورونیک اسید چیست و در پوست چه می‌کند؟", "ch": "بلاگ", "fm": "متن و مقاله", "f": "article", "jd": "۲۳ دی، چهارشنبه", "tm": "۱۰:۰۰", "cap": "مولکولی که آب را در پوست نگه می‌دارد، بی‌آن‌که نامش را زیاد شنیده باشیم.", "tags": "", "vis": "کلیدواژه: هیالورونیک اسید چیست. سرتیترها: تعریف؛ نقش طبیعی در پوست؛ تفاوت کرم و ژل تزریقی؛ تغییر با سن؛ سؤال‌های رایج. حدود ۱۲۰۰ کلمه.", "sto": "", "go": "آموزش", "ow": "نویسندهٔ علمی و پزشک ناظر", "st": "برنامه‌ریزی‌شده", "sl": []}, "brandfilm": {"t": "فیلم برند: از عمق تا نور", "ch": "اینستاگرام", "fm": "ریل", "f": "reel", "jd": "۲۳ دی، چهارشنبه", "tm": "۲۱:۰۰", "cap": "هر چهره، نور خودش را دارد.\nو این نور، از درون آغاز می‌شود.\n\nفیلم برند INOVOSENSE.\nDepth to Light", "tags": "#INOVOSENSE #DepthToLight #اینووسنس #از_عمق_تا_نور #زیبایی_پوست", "vis": "همان فیلم برند پروپوزال (بخش ۰۲)، ۳۶ ثانیه، با همان ترتیب نماها و جمله‌های روی تصویر.\nخروجی ریل ۹:۱۶: نماهای تک‌تصویر از مرکز برش بخورد؛ نماهای چندقابی (سه چهره، هشت چهره) به‌جای برش، زیر هم چیده شود. جمله‌ها داخل محدودهٔ امن ریل.\nکاور: نمای شکوفه و ریشه‌های نورانی، با عنوان Depth to Light.", "sto": "نمای هشت چهره، با جملهٔ «هر چهره، نور خودش را دارد» و لینک به ریل.", "go": "آگاهی", "ow": "تیم تصویر و آژانس", "st": "طرح اولیه آماده", "sl": [{"k": "v", "s": "d_film_0.mp4", "p": "d_film_0_p.webp", "w": 1280, "h": 720, "a": false}]}, "li01": {"t": "چرا ایونت را «از عمق تا نور» نامیدیم", "ch": "لینکدین", "fm": "متن و مقاله", "f": "article", "jd": "۲۴ دی، پنجشنبه", "tm": "۱۰:۰۰", "cap": "از ایونت INOVOSENSE زیاد پرسیدند: چرا دریا؟\nپاسخ در خود محصول است. داستان ما با DNA سلمون آغاز می‌شود و به خانواده‌ای می‌رسد که در لایه‌های متفاوت پوست کار می‌کند.\nاقیانوس هم لایه‌لایه است؛ عمقی تاریک و سطحی روشن.\nپس مسیر مهمان‌ها را به همان ترتیب طراحی کردیم: از تونلی تاریک تا سالنی روشن.\nمفهوم علمی، وقتی تجربه شود، در ذهن می‌ماند.", "tags": "#INOVOSENSE #AestheticMedicine #پزشکی_زیبایی", "vis": "کروسل سندی پنج‌صفحه‌ای: سؤال، DNA سلمون، لایه‌های پوست کنار لایه‌های اقیانوس، مسیر ایونت، دعوت به گفتگو.", "sto": "", "go": "آگاهی", "ow": "تیم داخلی و آژانس", "st": "برنامه‌ریزی‌شده", "sl": []}, "yt01": {"t": "فیلم کامل برند", "ch": "یوتیوب", "fm": "ویدیوی بلند", "f": "video", "jd": "۲۴ دی، پنجشنبه", "tm": "۱۹:۰۰", "cap": "همه‌چیز از عمق آغاز شد؛ از DNA سلمون.\nفیلم برند INOVOSENSE. از عمق تا نور.", "tags": "", "vis": "نسخهٔ افقی ۱۶:۹ مخصوص یوتیوب، با زیرنویس فارسی و انگلیسی؛ ویدیوی معرفی کانال.", "sto": "", "go": "آگاهی", "ow": "تیم تصویر", "st": "برنامه‌ریزی‌شده", "sl": []}, "st02": {"t": "استوری ایونت: عبور از تونل", "ch": "استوری", "fm": "مجموعه استوری", "f": "story", "jd": "۲۶ دی، شنبه", "tm": "۲۰:۰۰", "cap": "قاب ۱: از این‌جا، سطح تمام می‌شود.\nقاب ۲: صدای شهر پشت در ماند.\nقاب ۳: چند قدم در تاریکی، تا اولین نور.\nقاب ۴: تونل ورودی. اولین اتاق از تجربهٔ INOVOSENSE.", "tags": "", "vis": "۱) ورودی تونل ۲) قدم‌های مهمان‌ها، فقط صدای محیط ۳) نور انتهای تونل ۴) نمای کامل با لوگو.", "sto": "", "go": "تعامل", "ow": "آژانس", "st": "برنامه‌ریزی‌شده", "sl": []}, "rabiei1": {"t": "ویدیو ریل مهندس ربیعی (پرزنتیشن ایونت)", "ch": "اینستاگرام", "fm": "ریل", "f": "reel", "jd": "۲۶ دی، شنبه", "tm": "۲۱:۰۰", "cap": "[جملهٔ کلیدی این بخش، از زبان مهندس ربیعی]\n\nبخشی از پرزنتیشن مهندس ربیعی در ایونت Inovolife.\n\nINOVOSENSE | Depth to Light", "tags": "#INOVOSENSE #Inovolife #DepthToLight #اینووسنس #دکتر_ربیعی #پزشکی_زیبایی #جامعه_پزشکی", "vis": "ریل عمودی ۹:۱۶ از فیلم پرزنتیشن؛ ۴۵ تا ۹۰ ثانیه، یک ایدهٔ کامل. این بخش باید برای کسی که در ایونت نبوده هم روشن باشد.\nشروع: قوی‌ترین جملهٔ این بخش در سه ثانیهٔ اول، بدون مقدمه و سلام. سپس توضیح کوتاه، و پایان روی یک جملهٔ جمع‌بندی.\nتدوین: قاب روی مهندس ربیعی، با چند برش کوتاه از اسلایدها و واکنش سالن. زیرنویس فارسی کامل، نام و تخصص در شروع، صدای تمیز صحنه.\nکاور: تصویر مهندس ربیعی روی صحنه، یک جملهٔ کوتاه؛ هم‌قالب با کاور ریل دکتر ثقفی.", "sto": "یک قاب ثابت از فیلم با جملهٔ کلیدی مهندس ربیعی و لینک به ریل.", "go": "آگاهی", "ow": "تیم تصویر و آژانس", "st": "نیاز به تولید", "sl": []}, "bl02": {"t": "پیش از مشاورهٔ زیبایی چه بپرسیم؟", "ch": "بلاگ", "fm": "متن و مقاله", "f": "article", "jd": "۲۷ دی، یکشنبه", "tm": "۱۰:۰۰", "cap": "پنج سؤالی که یک مشاورهٔ معمولی را به تصمیمی آگاهانه تبدیل می‌کند.", "tags": "", "vis": "کلیدواژه: سؤال‌های مشاوره فیلر. سرتیترها: آمادگی پیش از جلسه؛ پنج سؤال؛ سابقهٔ پزشکی که باید بگویید؛ نشانه‌های هشدار؛ چک‌لیست قابل چاپ. حدود ۱۰۰۰ کلمه.", "sto": "", "go": "ارتباط با پزشک یا مشاوره", "ow": "نویسندهٔ علمی و پزشک ناظر", "st": "برنامه‌ریزی‌شده", "sl": []}, "d_brand": {"t": "پست اسلایدی: از عمق تا نور", "ch": "اینستاگرام", "fm": "کروسل", "f": "carousel", "jd": "۲۸ دی، دوشنبه", "tm": "۲۰:۳۰", "cap": "اقیانوس را از سطحش نمی‌شود شناخت. پوست را هم.\nزیر آن‌چه آینه نشان می‌دهد، لایه‌هایی هست که هر کدام نیاز خودش را دارد.\nINOVOSENSE برای همین لایه‌ها ساخته شده است.\nاز عمق تا نور، در شش قاب.", "tags": "#INOVOSENSE #DepthToLight #اینووسنس #از_عمق_تا_نور #نور_درون", "vis": "همان شش اسلاید پروپوزال، با همین ترتیب و متن:\n۱) زیر آب: Depth to Light\n۲) لایه‌های سنگ: Every story starts in the depth\n۳) کوزه و آب: What matters is already yours\n۴) پنج جعبه: Five gels. One family\n۵) نزدیک سطح: Rising, into your own light\n۶) پایان سرمه‌ای: Ask your doctor. Is INOVOSENSE right for me?", "sto": "اسلاید اول، با جملهٔ «از عمق تا نور، در شش قاب» و لینک به پست.", "go": "آگاهی", "ow": "آژانس", "st": "طرح اولیه آماده", "sl": [{"k": "i", "s": "d_brand_0.webp", "w": 1080, "h": 1350}, {"k": "i", "s": "d_brand_1.webp", "w": 1080, "h": 1350}, {"k": "i", "s": "d_brand_2.webp", "w": 1080, "h": 1350}, {"k": "i", "s": "d_brand_3.webp", "w": 1080, "h": 1350}, {"k": "i", "s": "d_brand_4.webp", "w": 1080, "h": 1350}, {"k": "i", "s": "d_brand_5.webp", "w": 1080, "h": 1350}]}, "li02": {"t": "منطق یک خانوادهٔ پنج‌تایی", "ch": "لینکدین", "fm": "متن و مقاله", "f": "article", "jd": "۲۹ دی، سه‌شنبه", "tm": "۱۰:۰۰", "cap": "چرا پنج ژل؟ چون چهره یک بافت واحد نیست.\nSHINE | ۱۰ میلی‌گرم در میلی‌لیتر\nSILK | ۱۹ میلی‌گرم در میلی‌لیتر\nSMILE | ۲۰ میلی‌گرم در میلی‌لیتر\nSTYLE | ۲۳ میلی‌گرم در میلی‌لیتر\nSHAPE | ۲۵ میلی‌گرم در میلی‌لیتر\nهمگی بر پایهٔ هیالورونیک اسید، با لیدوکائین ۰٫۳٪؛ هر کدام برای لایه و ناحیه‌ای مشخص.\nدر انتخاب ژل، نخستین معیار شما چیست: غلظت یا رفتار بافت؟", "tags": "#INOVOSENSE #AestheticMedicine #پزشکی_زیبایی", "vis": "یک جدول تمیز: نام، غلظت، لایه، ناحیه؛ با رنگ هر محصول.", "sto": "", "go": "آموزش", "ow": "تیم داخلی و آژانس", "st": "برنامه‌ریزی‌شده", "sl": []}, "p_shine_r": {"t": "SHINE: ریل معرفی محصول و تأثیر روی لایهٔ پوست", "ch": "اینستاگرام", "fm": "ریل", "f": "reel", "jd": "۳۰ دی، چهارشنبه", "tm": "۲۱:۰۰", "cap": "آبرسانی، در همان لایه‌ای که درخشش از آن آغاز می‌شود.\n\nSHINE سبک‌ترین ژل خانوادهٔ INOVOSENSE است؛ هیالورونیک اسید ۱۰ میلی‌گرم در میلی‌لیتر، برای درم سطحی.\nرطوبت در عمق می‌ماند، و روشنی روی سطح دیده می‌شود.\n\nSHINE را از پزشکت بپرس.", "tags": "#INOVOSENSE #DepthToLight #اینووسنس #هیالورونیک_اسید #فیلر #زیبایی_پوست #از_پزشکت_بپرس #SHINE", "vis": "پایه: ریل ۱۰ ثانیه‌ای SHINE در پروپوزال، عمودی ۹:۱۶.\n۱) جعبهٔ SHINE میان حباب‌های لیمویی: Hydration & Glow\n۲) نمای تازه، ۴ تا ۵ ثانیه: یک حباب وارد برش لایه‌های پوست می‌شود، در درم سطحی می‌نشیند و لایه از درون روشن می‌شود. متن: «درم سطحی؛ آبرسانی و درخشش»\n۳) چهرهٔ آرام و روشن روی زمینهٔ لیمویی\n۴) پایان سرمه‌ای: از پزشکت بپرس\nبدون تصویر قبل و بعد. کاور: جعبه با عنوان SHINE.", "sto": "نمای برش پوست با جملهٔ «SHINE، در درم سطحی» و لینک به ریل.", "go": "آموزش", "ow": "تیم محصول و آژانس", "st": "طرح اولیه آماده", "sl": [{"k": "v", "s": "p_shine_r_0.mp4", "p": "p_shine_r_0_p.webp", "w": 720, "h": 1280, "a": false}]}, "nl01": {"t": "خبرنامهٔ ۱: شروع سفر", "ch": "خبرنامه", "fm": "ایمیل", "f": "email", "jd": "۱ بهمن، پنجشنبه", "tm": "۰۹:۰۰", "cap": "موضوع ایمیل: همه‌چیز از دریا آغاز شد\nپیش‌نمایش: داستان INOVOSENSE، از DNA سلمون تا خانوادهٔ پنج ژل.\nدر این شماره: گزارش ایونت، معرفی پنج ژل و اولین مقالهٔ علمی.", "tags": "", "vis": "بخش‌ها: پیام آغاز؛ گزارش ایونت؛ جدول پنج ژل؛ مقالهٔ ماه؛ دعوت پزشکان به گفتگو.", "sto": "", "go": "ارتباط با پزشک یا مشاوره", "ow": "روابط عمومی", "st": "برنامه‌ریزی‌شده", "sl": []}, "saghafi2": {"t": "ویدیو ریل شماره ۲ دکتر ثقفی (پرزنتیشن ایونت)", "ch": "اینستاگرام", "fm": "ریل", "f": "reel", "jd": "۳ بهمن، شنبه", "tm": "۱۳:۰۰", "cap": "[جملهٔ کلیدی این بخش، از زبان دکتر ثقفی]\n\nبخش دوم از پرزنتیشن دکتر ثقفی در ایونت Inovolife.\n\nINOVOSENSE | Depth to Light", "tags": "#INOVOSENSE #Inovolife #DepthToLight #اینووسنس #دکتر_ثقفی #پزشکی_زیبایی #جامعه_پزشکی", "vis": "ریل عمودی ۹:۱۶ از فیلم پرزنتیشن حدوداً ۳۰ دقیقه‌ای؛ ۴۵ تا ۹۰ ثانیه، یک ایدهٔ کامل. برش آموزشی: یک مفهوم علمی که در کمتر از یک دقیقه فهمیده شود.\nشروع: قوی‌ترین جملهٔ این بخش در سه ثانیهٔ اول، بدون مقدمه و سلام. سپس توضیح کوتاه، و پایان روی یک جملهٔ جمع‌بندی.\nتدوین: قاب روی دکتر ثقفی، با چند برش کوتاه از اسلایدها و واکنش سالن. زیرنویس فارسی کامل، نام و تخصص در شروع، صدای تمیز صحنه.\nکاور: تصویر دکتر ثقفی روی صحنه، یک جملهٔ کوتاه و شمارهٔ ۲ از ۳.", "sto": "یک جملهٔ کوتاه از همین بخش روی تصویر دکتر ثقفی، با لینک به ریل.", "go": "آموزش", "ow": "تیم تصویر و آژانس", "st": "نیاز به تولید", "sl": []}, "st03": {"t": "استوری ایونت: اتاق چترهای دریایی", "ch": "استوری", "fm": "مجموعه استوری", "f": "story", "jd": "۳ بهمن، شنبه", "tm": "۲۰:۰۰", "cap": "قاب ۱: سرت را بالا بگیر.\nقاب ۲: پنج رنگ، شناور در یک دریا.\nقاب ۳: هر رنگ، یک عضو از خانوادهٔ INOVOSENSE.\nقاب ۴: کدام رنگ تو را صدا زد؟", "tags": "", "vis": "۱) سقف چترهای دریایی ۲) نمای باز سالن ۳) پنج رنگ کنار پنج جعبه ۴) نظرسنجی با پنج رنگ.", "sto": "", "go": "تعامل", "ow": "آژانس", "st": "برنامه‌ریزی‌شده", "sl": []}, "bl03": {"t": "چرا «از عمق تا نور»؟ از DNA سلمون تا لایه‌های پوست", "ch": "بلاگ", "fm": "متن و مقاله", "f": "article", "jd": "۴ بهمن، یکشنبه", "tm": "۱۰:۰۰", "cap": "یک ماهی، یک اقیانوس و پوستی که لایه‌لایه است. داستان پشت نام و ایدهٔ INOVOSENSE.", "tags": "", "vis": "کلیدواژه: DNA سلمون برای پوست. سرتیترها: داستان از سلمون شروع شد؛ چرا DNA سلمون؛ پوست لایه‌لایه است؛ اقیانوس، تاریکی عمق و روشنی سطح؛ پنج ژل در کدام لایه‌ها کار می‌کنند؛ ایونتی که این مسیر را نشان داد. حدود ۱۰۰۰ کلمه.", "sto": "", "go": "آگاهی", "ow": "نویسندهٔ علمی و پزشک ناظر", "st": "برنامه‌ریزی‌شده", "sl": []}, "d_beyond": {"t": "پست تک‌اسلاید: فراتر از سطح", "ch": "اینستاگرام", "fm": "پست", "f": "post", "jd": "۵ بهمن، دوشنبه", "tm": "۲۰:۳۰", "cap": "فراتر از سطح.\nآن‌چه در عمق اتفاق می‌افتد، روی سطح دیده می‌شود.\n\nINOVOSENSE | Depth to Light", "tags": "#INOVOSENSE #DepthToLight #اینووسنس #از_عمق_تا_نور #نور_درون", "vis": "همان تصویر پروپوزال: پنج جعبه، نیمه‌غوطه‌ور در آب، با تیتر GO BEYOND THE SURFACE.", "sto": "همان تصویر، با جملهٔ «فراتر از سطح» و لینک به پست.", "go": "آگاهی", "ow": "آژانس", "st": "طرح اولیه آماده", "sl": [{"k": "i", "s": "d_beyond_0.webp", "w": 1008, "h": 1350}]}, "li03": {"t": "آن‌چه از پنل پزشکان یاد گرفتیم", "ch": "لینکدین", "fm": "متن و مقاله", "f": "article", "jd": "۶ بهمن، سه‌شنبه", "tm": "۱۰:۰۰", "cap": "بهترین بخش یک پنل، جایی است که پزشکان با هم موافق نیستند.\nدر پنل ایونت INOVOSENSE سه موضوع بیش از همه گفتگو برانگیخت:\n۱. [موضوع اول]\n۲. [موضوع دوم]\n۳. [موضوع سوم]\nتجربهٔ شما به کدام نزدیک‌تر است؟", "tags": "#INOVOSENSE #AestheticMedicine #پزشکی_زیبایی", "vis": "عکس پنل و سه نقل‌قول کوتاه با نام و تخصص.", "sto": "", "go": "اعتماد", "ow": "تیم داخلی و آژانس", "st": "برنامه‌ریزی‌شده", "sl": []}, "po01": {"t": "پادکست ۱: نگاه پیش از دست", "ch": "پادکست", "fm": "قسمت صوتی", "f": "audio", "jd": "۷ بهمن، چهارشنبه", "tm": "۰۸:۰۰", "cap": "پیش از هر ابزاری، نگاه است. گفتگویی دربارهٔ هنر خواندن چهره.", "tags": "", "vis": "۲۵ تا ۳۰ دقیقه. محورها: شروع گفتگو با مراجع؛ تناسب و هویت؛ نقش هنر؛ یک خاطره؛ سه توصیه.", "sto": "", "go": "آموزش", "ow": "تیم صدا و پزشک مهمان", "st": "برنامه‌ریزی‌شده", "sl": []}, "iman1": {"t": "ریل هوش مصنوعی (ساخت ایمان)", "ch": "اینستاگرام", "fm": "ریل", "f": "reel", "jd": "۷ بهمن، چهارشنبه", "tm": "۲۱:۰۰", "cap": "[کپشن پس از دیدن ریل نوشته می‌شود]", "tags": "#INOVOSENSE #DepthToLight #اینووسنس", "vis": "ریل عمودی ۹:۱۶، ساخته‌شده با هوش مصنوعی توسط ایمان.", "sto": "", "go": "", "ow": "ایمان", "st": "برنامه‌ریزی‌شده", "sl": []}, "yt02": {"t": "یک شب زیر آب", "ch": "یوتیوب", "fm": "ویدیوی بلند", "f": "video", "jd": "۸ بهمن، پنجشنبه", "tm": "۱۹:۰۰", "cap": "یک شب، دریا را به خشکی آوردیم.\nاز تونل تاریک تا شام زیر آب، همراه ما در ایونت INOVOSENSE قدم بزنید.", "tags": "", "vis": "۴ تا ۶ دقیقه. فصل‌ها: ورود، چترهای دریایی، سالن محصولات، صحنهٔ علمی، شام. مادهٔ اولیه: فیلم‌های ضبط‌شده از خود ایونت.", "sto": "", "go": "تعامل", "ow": "تیم تصویر", "st": "برنامه‌ریزی‌شده", "sl": []}, "st04": {"t": "پنج ژل در پنج جمله", "ch": "استوری", "fm": "مجموعه استوری", "f": "story", "jd": "۱۰ بهمن، شنبه", "tm": "۲۰:۰۰", "cap": "قاب ۱: خانوادهٔ INOVOSENSE را چقدر می‌شناسی؟\nقاب ۲: سبک‌ترین بافت، برای درخشش. (SHINE)\nقاب ۳: ظرافت، برای لب و خطوط اطرافش. (SILK)\nقاب ۴: همراهِ خنده. (SMILE)\nقاب ۵: حجم، به‌اندازه. (STYLE)\nقاب ۶: ساختار، از عمیق‌ترین لایه. (SHAPE)\nقاب ۷: انتخاب نهایی با پزشک توست.", "tags": "", "vis": "در قاب ۲ تا ۶ نام ژل پنهان باشد و با استیکر کوییز پرسیده شود؛ رنگ هر قاب، رنگ همان محصول.", "sto": "", "go": "تعامل", "ow": "آژانس", "st": "برنامه‌ریزی‌شده", "sl": []}, "i_rnd": {"t": "ریل آزمایشگاه و پروسهٔ ساخت محصولات", "ch": "اینستاگرام", "fm": "ریل", "f": "reel", "jd": "۱۰ بهمن، شنبه", "tm": "۲۱:۰۰", "cap": "پیش از آن‌که جعبه به دست پزشک برسد، دست‌های زیادی از آن مراقبت کرده‌اند.\n\nپژوهش. ساخت. بازبینی.\nو آدم‌هایی که از هیچ مرحله‌ای ساده نمی‌گذرند.\n\nINOVOSENSE | Depth to Light", "tags": "#INOVOSENSE #DepthToLight #اینووسنس #پشت_صحنه #آزمایشگاه #کیفیت", "vis": "ریل عمودی ۹:۱۶، ۲۰ تا ۳۰ ثانیه.\n۱) شروع: نمای نزدیک دست‌ها و ابزار در آزمایشگاه، بدون مقدمه\n۲) پروسهٔ ساخت: چند برش کوتاه از مراحل، به ترتیب واقعی تولید\n۳) بازبینی و بسته‌بندی\n۴) پکشات‌های آرشیوی خودمان: جعبه‌ها با نور تمیز\n۵) پایان: لوگو و جملهٔ Made by people who care\nکاور: پژوهشگر در آزمایشگاه، با همان تیتر پروپوزال.", "sto": "یک نمای کوتاه از آزمایشگاه، با جملهٔ «ساختهٔ آدم‌هایی که برایشان مهم است» و لینک به ریل.", "go": "اعتماد", "ow": "تیم تصویر و آژانس", "st": "نیاز به تولید", "sl": [{"k": "i", "s": "i_rnd_0.webp", "w": 1080, "h": 1350}]}, "bl04": {"t": "تفاوت ژل‌های هیالورونیک اسید در چیست؟", "ch": "بلاگ", "fm": "متن و مقاله", "f": "article", "jd": "۱۱ بهمن، یکشنبه", "tm": "۱۰:۰۰", "cap": "همه هیالورونیک اسید دارند، اما هیچ‌کدام مثل دیگری رفتار نمی‌کند. راهنمای شناخت غلظت، بافت و عمق.", "tags": "", "vis": "کلیدواژه: تفاوت انواع فیلر. سرتیترها: غلظت یعنی چه؛ بافت و رفتار ژل؛ لایه‌های پوست؛ معرفی پنج ژل؛ چرا انتخاب با پزشک است؛ عوارض احتمالی. حدود ۱۳۰۰ کلمه.", "sto": "", "go": "آموزش", "ow": "نویسندهٔ علمی و پزشک ناظر", "st": "برنامه‌ریزی‌شده", "sl": []}, "s_story": {"t": "پست اسلایدی: از DNA سلمون تا ویال", "ch": "اینستاگرام", "fm": "کروسل", "f": "carousel", "jd": "۱۲ بهمن، دوشنبه", "tm": "۲۰:۳۰", "cap": "پیش از آن‌که یک ویال باشد، یک رودخانه بود.\nسلمون، و DNA‌ای که سال‌هاست توجه پژوهشگران بازسازی پوست را جلب کرده است.\nاز طبیعت، به آزمایشگاه، به دست پزشک.\nداستان پشت محصول را ورق بزن.", "tags": "#INOVOSENSE #DepthToLight #اینووسنس #علم_زیبایی #هیالورونیک_اسید #پوست", "vis": "همان سه اسلاید پروپوزال، با همین ترتیب و متن:\n۱) ماهی در رودخانه: The story behind. Where it begins\n۲) رشتهٔ DNA: Nature’s code\n۳) ویال در دست: Made with precision", "sto": "سه قاب آرام از همان سه تصویر، هر کدام با یک جمله؛ قاب آخر لینک به کروسل.", "go": "آموزش", "ow": "تحقیق و توسعه، سپس آژانس", "st": "طرح اولیه آماده", "sl": [{"k": "i", "s": "s_story_0.webp", "w": 1080, "h": 1350}, {"k": "i", "s": "s_story_1.webp", "w": 1080, "h": 1350}, {"k": "i", "s": "s_story_2.webp", "w": 1080, "h": 1350}]}, "li04": {"t": "مرور IMCAS 2027 پاریس", "ch": "لینکدین", "fm": "متن و مقاله", "f": "article", "jd": "۱۳ بهمن، سه‌شنبه", "tm": "۱۰:۰۰", "cap": "IMCAS 2027 در پاریس به پایان رسید.\nتیم علمی ما از میان ده‌ها نشست، سه محور را برای پزشکان ایرانی برگزیده است.\n[محور اول] | [محور دوم] | [محور سوم]\nاگر در پاریس بودید، کدام نشست را به همکارانتان پیشنهاد می‌کنید؟", "tags": "#INOVOSENSE #AestheticMedicine #پزشکی_زیبایی", "vis": "سه نکته، هر کدام با منبع؛ بدون استفاده از تصاویر رسمی کنگره.", "sto": "", "go": "آموزش", "ow": "تیم داخلی و آژانس", "st": "برنامه‌ریزی‌شده", "sl": []}, "bloom": {"t": "ویدیو ایونت و شکوفایی", "ch": "اینستاگرام", "fm": "ریل", "f": "reel", "jd": "۱۴ بهمن، چهارشنبه", "tm": "۲۱:۰۰", "cap": "هر شکوفه، مدت‌ها پیش از دیده‌شدن آغاز شده است.\nمثل دانش؛ که در گفتگوی میان همکاران جان می‌گیرد.\n\nایونت Inovolife، در کنار پزشکان و همراهان INOVOSENSE.\n\nINOVOSENSE | Depth to Light", "tags": "#INOVOSENSE #Inovolife #DepthToLight #اینووسنس #دکتر_ثقفی #پزشکی_زیبایی #جامعه_پزشکی", "vis": "ریل عمودی ۹:۱۶، ۳۰ تا ۴۵ ثانیه.\n۱) پزشکان در ایونت: ورود، گفتگوها، نگاه‌ها به صحنه\n۲) نماهایی از دکتر ثقفی هنگام سخنرانی، فقط تصویر و بدون صدای ایشان\n۳) آخرین جملهٔ نریشن تمام می‌شود و موسیقی آرام می‌گیرد\n۴) شکوفایی یک گل، از غنچه تا باز شدن کامل؛ نمای گل فیلم برند (ثانیهٔ ۴ تا ۶) برای همین قابل استفاده است\n۵) لوگوی INOVOSENSE، از دل همان نور\nصدا: نریشن انگلیسی دربارهٔ شکوفایی روی کل ویدیو، با موسیقی آرام و زیرنویس فارسی. صدای صحنه و سخنرانی حذف شود.\nکاور پیشنهادی: نمای شکوفه و ریشه‌های نورانی از فیلم برند.", "sto": "نمای باز شدن گل، با جملهٔ «هر شکوفه، مدت‌ها پیش از دیده‌شدن آغاز شده است» و لینک به ریل.", "go": "اعتماد", "ow": "تیم تصویر و آژانس", "st": "نیاز به تولید", "sl": [{"k": "i", "s": "kmt_bloom.webp", "w": 320, "h": 400}]}, "st05": {"t": "استوری ایونت: سالن محصولات", "ch": "استوری", "fm": "مجموعه استوری", "f": "story", "jd": "۱۷ بهمن، شنبه", "tm": "۲۰:۰۰", "cap": "قاب ۱: پنج جعبه. یک صحنه.\nقاب ۲: نزدیک‌تر بیا.\nقاب ۳: هر رنگ، به لایه‌ای از پوست پاسخ می‌دهد.\nقاب ۴: سالن محصولات. ایونت INOVOSENSE.", "tags": "", "vis": "۱) نمای باز سالن ۲) حرکت آرام به‌سوی جعبه‌ها ۳) نوار رنگی هر جعبه ۴) پزشکان در حال گفتگو کنار محصولات.", "sto": "", "go": "تعامل", "ow": "آژانس", "st": "برنامه‌ریزی‌شده", "sl": []}, "saghafi_motion": {"t": "موشن پروپوزال دکتر ثقفی", "ch": "اینستاگرام", "fm": "ریل", "f": "reel", "jd": "۱۷ بهمن، شنبه", "tm": "۲۱:۰۰", "cap": "[کپشن پس از دیدن موشن نوشته می‌شود]", "tags": "#INOVOSENSE #DepthToLight #اینووسنس #دکتر_ثقفی", "vis": "ویدیوی موشن در ابعاد ریل، عمودی ۹:۱۶.", "sto": "", "go": "", "ow": "آژانس", "st": "برنامه‌ریزی‌شده", "sl": []}, "bl05": {"t": "لایه‌های پوست به زبان ساده", "ch": "بلاگ", "fm": "متن و مقاله", "f": "article", "jd": "۱۸ بهمن، یکشنبه", "tm": "۱۰:۰۰", "cap": "سه لایه، سه وظیفه، یک پوست. آن‌چه خوب است پیش از هر تصمیمی بدانی.", "tags": "", "vis": "کلیدواژه: لایه‌های پوست. سرتیترها: سه لایه در یک نگاه؛ سد محافظ؛ کلاژن و الاستین؛ وقتی پزشک از عمق می‌گوید. حدود ۱۱۰۰ کلمه با یک اینفوگرافیک.", "sto": "", "go": "آموزش", "ow": "نویسندهٔ علمی و پزشک ناظر", "st": "برنامه‌ریزی‌شده", "sl": []}, "d_twelve": {"t": "پست اسلایدی مفهومی: دوازده قاب، از عمق تا نور", "ch": "اینستاگرام", "fm": "کروسل", "f": "carousel", "jd": "۱۹ بهمن، دوشنبه", "tm": "۲۱:۳۰", "cap": "آب، راهش را در تاریکی پیدا می‌کند.\nریشه، بی‌صدا رشد می‌کند.\nو پوست، از لایه‌هایی جان می‌گیرد که دیده نمی‌شوند.\n\nدوازده قاب، از عمق تا نور.\n\nINOVOSENSE | Depth to Light", "tags": "#INOVOSENSE #DepthToLight #اینووسنس #از_عمق_تا_نور #نور_درون", "vis": "دوازده تصویر پروپوزال، با یک جملهٔ کوتاه روی هر اسلاید:\n۱) زن زیر آب: «همه‌چیز از عمق آغاز شد.»\n۲) پنجرهٔ دریا: «جایی که باید از نزدیک نگاه کرد.»\n۳) عروس دریایی: «بعضی نورها، از درون می‌آیند.»\n۴) قنات: «آب، راهش را در تاریکی پیدا می‌کند،»\n۵) باغ ایرانی: «تا باغی روی زمین سبز شود.»\n۶) شکوفه و ریشه: «شکوفه را می‌بینیم. ریشه را نه.»\n۷) مروارید: «ارزشمندترین‌ها، آرام ساخته می‌شوند.»\n۸) قطره در لایه‌ها: «لایه به لایه.»\n۹) جعبهٔ نور: «علم هم همین مسیر را می‌رود.»\n۱۰) پاکت و کارت: «این یک دعوت است،»\n۱۱) غواص: «به دیدن آن‌چه زیر سطح است.»\n۱۲) تالار نور: «از عمق، تا نور.» و لوگو\nمتن‌ها کوچک، سفید و همیشه در یک جای ثابت. همهٔ اسلایدها ۴:۵.", "sto": "اسلاید اول، با جملهٔ «همه‌چیز از عمق آغاز شد» و لینک به پست.", "go": "تعامل", "ow": "آژانس", "st": "طرح اولیه آماده", "sl": [{"k": "i", "s": "d_twelve_0.webp", "w": 1080, "h": 1350}, {"k": "i", "s": "d_twelve_1.webp", "w": 1080, "h": 1341}, {"k": "i", "s": "d_twelve_2.webp", "w": 1080, "h": 1080}, {"k": "i", "s": "d_twelve_4.webp", "w": 1080, "h": 603}, {"k": "i", "s": "d_twelve_5.webp", "w": 1080, "h": 1341}, {"k": "i", "s": "d_twelve_6.webp", "w": 1080, "h": 1080}, {"k": "i", "s": "d_twelve_7.webp", "w": 1080, "h": 608}, {"k": "i", "s": "d_twelve_8.webp", "w": 1080, "h": 1080}, {"k": "i", "s": "d_twelve_9.webp", "w": 1080, "h": 725}, {"k": "i", "s": "d_twelve_10.webp", "w": 1080, "h": 1341}, {"k": "i", "s": "d_twelve_11.webp", "w": 1080, "h": 603}]}, "li05": {"t": "کیفیت از کجا شروع می‌شود؟", "ch": "لینکدین", "fm": "متن و مقاله", "f": "article", "jd": "۲۰ بهمن، سه‌شنبه", "tm": "۱۰:۰۰", "cap": "پزشک یک محصول را انتخاب نمی‌کند؛ به یک زنجیره اعتماد می‌کند.\nمادهٔ اولیه. تولید. بازبینی. نگهداری. تحویل.\nهر حلقه‌ای که ضعیف باشد، در مطب دیده می‌شود.\nدر این مجموعه، حلقه‌ها را یکی‌یکی باز می‌کنیم.", "tags": "#INOVOSENSE #AestheticMedicine #پزشکی_زیبایی", "vis": "نمودار پنج حلقه‌ای زنجیرهٔ کیفیت.", "sto": "", "go": "اعتماد", "ow": "تیم داخلی و آژانس", "st": "برنامه‌ریزی‌شده", "sl": []}, "p_silk_r": {"t": "SILK: ریل معرفی محصول و تأثیر روی پوست", "ch": "اینستاگرام", "fm": "ریل", "f": "reel", "jd": "۲۱ بهمن، چهارشنبه", "tm": "۲۱:۳۰", "cap": "لب‌ها ظریف‌اند. مراقبت از آن‌ها هم باید ظریف باشد.\n\nSILK برای خطوط ظریف، خطوط دور لب و فرم لب طراحی شده است؛ هیالورونیک اسید ۱۹ میلی‌گرم در میلی‌لیتر، برای درم سطحی تا میانی.\nنرم، خوش‌فرم، و همچنان مال خودت.\n\nSILK را از پزشکت بپرس.", "tags": "#INOVOSENSE #DepthToLight #اینووسنس #هیالورونیک_اسید #فیلر #زیبایی_پوست #از_پزشکت_بپرس #SILK", "vis": "پایه: ریل ۱۰ ثانیه‌ای SILK در پروپوزال، عمودی ۹:۱۶.\n۱) جعبهٔ SILK میان حباب‌های هلویی: Lips\n۲) نمای تازه، ۴ تا ۵ ثانیه: یک حباب وارد برش لایه‌های پوست اطراف لب می‌شود، بین درم سطحی و میانی می‌نشیند و سطح، نرم و یکدست دیده می‌شود. متن: «درم سطحی تا میانی؛ لب و خطوط ظریف»\n۳) چهرهٔ آرام روی زمینهٔ هلویی، با لبخند طبیعی\n۴) پایان سرمه‌ای: از پزشکت بپرس\nهم‌قالب با ریل SHINE. بدون بزرگ‌نمایی لب و بدون تصویر قبل و بعد. کاور: جعبه با عنوان SILK.", "sto": "نمای برش پوست با جملهٔ «SILK، برای ظرافت لب» و لینک به ریل.", "go": "آموزش", "ow": "تیم محصول و آژانس", "st": "طرح اولیه آماده", "sl": [{"k": "v", "s": "p_silk_r_0.mp4", "p": "p_silk_r_0_p.webp", "w": 720, "h": 1280, "a": false}]}, "photowall": {"t": "ریل: شما بخشی از این شکوفایی هستید", "ch": "اینستاگرام", "fm": "ریل", "f": "reel", "jd": "۲۴ بهمن، شنبه", "tm": "۲۱:۳۰", "cap": "شما بخشی از این شکوفایی هستید.\n\nاز همهٔ پزشکانی که در ایونت Inovolife کنار ما بودند، سپاسگزاریم.\nخودتان را در قاب‌ها پیدا کنید و همکارانتان را منشن کنید.\n\nINOVOSENSE | Depth to Light", "tags": "#INOVOSENSE #Inovolife #DepthToLight #اینووسنس #پزشکی_زیبایی #جامعه_پزشکی", "vis": "ریل عمودی ۹:۱۶، ۱۰ تا ۱۵ ثانیه.\n۱) شروع بدون مقدمه: کات‌های بسیار سریع از پزشکان جلو فوتووال ایونت، هماهنگ با ضرب موسیقی\n۲) صورت‌ها در مرکز قاب و هم‌اندازه، تا چهره‌ها با سرعت جای هم بنشینند\n۳) سرعت کات‌ها تا پایان بیشتر می‌شود، بعد یک مکث روی قاب دسته‌جمعی\n۴) شعار روی تصویر: «شما بخشی از این شکوفایی هستید»\n۵) لوگوی INOVOSENSE\nکاور: قاب دسته‌جمعی جلو فوتووال، با شعار.", "sto": "چند قاب از همان پزشکان با منشن خودشان، و جملهٔ «شما بخشی از این شکوفایی هستید».", "go": "اعتماد", "ow": "تیم تصویر و آژانس", "st": "نیاز به تولید", "sl": []}, "st06": {"t": "استوری ایونت: شام زیر آب", "ch": "استوری", "fm": "مجموعه استوری", "f": "story", "jd": "۲۴ بهمن، شنبه", "tm": "۲۲:۳۰", "cap": "قاب ۱: میزی به بلندای یک شب.\nقاب ۲: نور آب، روی هر صندلی.\nقاب ۳: بعضی گفتگوها تا آخر شب ادامه داشت.\nقاب ۴: شام زیر آب. ایونت INOVOSENSE.", "tags": "", "vis": "۱) نمای کامل میز ۲) جزئیات چیدمان ۳) موسیقی و همهمهٔ مهمان‌ها ۴) اسلایدر احساس ۵) ذخیره در هایلایت «ایونت»", "sto": "", "go": "تعامل", "ow": "آژانس", "st": "برنامه‌ریزی‌شده", "sl": []}, "bl06": {"t": "مراقبت از پوست در ماه رمضان", "ch": "بلاگ", "fm": "متن و مقاله", "f": "article", "jd": "۲۵ بهمن، یکشنبه", "tm": "۱۰:۰۰", "cap": "وقتی ساعت خواب و آب تغییر می‌کند، روتین پوست هم باید سبک‌تر شود. راهنمایی کوتاه برای ماه رمضان.", "tags": "", "vis": "کلیدواژه: مراقبت پوست در رمضان. سرتیترها: آب از افطار تا سحر؛ خواب کوتاه‌تر، روتین ساده‌تر؛ تغذیه؛ چه زمانی با پزشک مشورت کنیم. حدود ۹۰۰ کلمه.", "sto": "", "go": "آموزش", "ow": "نویسندهٔ علمی و پزشک ناظر", "st": "برنامه‌ریزی‌شده", "sl": []}, "journey": {"t": "پست اسلایدی: Your Journey", "ch": "اینستاگرام", "fm": "کروسل", "f": "carousel", "jd": "۲۶ بهمن، دوشنبه", "tm": "۲۱:۳۰", "cap": "[کپشن پس از دیدن اسلایدها نوشته می‌شود]", "tags": "#INOVOSENSE #DepthToLight #اینووسنس", "vis": "پست اسلایدی ۴:۵ با عنوان Your Journey.", "sto": "", "go": "", "ow": "آژانس", "st": "برنامه‌ریزی‌شده", "sl": []}, "li06": {"t": "با مدیر تحقیق و توسعه آشنا شوید", "ch": "لینکدین", "fm": "متن و مقاله", "f": "article", "jd": "۲۷ بهمن، سه‌شنبه", "tm": "۱۰:۰۰", "cap": "کارش این است که پیش از همه بپرسد: «مطمئنید؟»\nپنج سؤال از مدیر تحقیق و توسعهٔ INOVOSENSE؛ دربارهٔ تردید، دقت و تصمیم‌هایی که کسی از بیرون نمی‌بیند.", "tags": "#INOVOSENSE #AestheticMedicine #پزشکی_زیبایی", "vis": "پرترهٔ واقعی و مصاحبهٔ کوتاه: مسیر حرفه‌ای، یک روز کاری، سخت‌ترین تصمیم، کتاب پیشنهادی، پیام به پزشکان.", "sto": "", "go": "آگاهی", "ow": "تیم داخلی و آژانس", "st": "برنامه‌ریزی‌شده", "sl": []}};
+const CX={"feed": ["journey", "photowall", "p_silk_r", "d_twelve", "saghafi_motion", "bloom", "s_story", "i_rnd", "iman1", "d_beyond", "saghafi2", "p_shine_r", "d_brand", "rabiei1", "brandfilm", "p_fam_reel", "s_101", "d_film"], "cal": ["st01", "d_film", "s_101", "p_fam_reel", "bl01", "brandfilm", "st02", "rabiei1", "bl02", "d_brand", "p_shine_r", "nl01", "saghafi2", "st03", "bl03", "d_beyond", "po01", "iman1", "st04", "i_rnd", "bl04", "s_story", "bloom", "st05", "saghafi_motion", "bl05", "d_twelve", "p_silk_r", "photowall", "st06", "bl06", "journey"]};
+const M='../m/';
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const secs=[...document.querySelectorAll('.s')];
+
+/* videos play only while on screen */
+const vio=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;
+  if(x.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else if(v.src)v.pause()}),{threshold:.25});
+document.querySelectorAll('video[data-src]').forEach(v=>vio.observe(v));
+
+/* depth gauge: from 400 m in the deep to the surface */
+const fill=document.querySelector('.g-fill'),mark=document.querySelector('.g-mark'),val=document.querySelector('.g-val'),bt=document.querySelector('.bar-t');
+const links=[...document.querySelectorAll('.g-list a')];
+function onScroll(){
+  const y=scrollY+innerHeight*.45;let i=0;
+  secs.forEach((s,k)=>{if(s.offsetTop<=y)i=k});
+  const s=secs[i],nx=secs[i+1];
+  const f=nx?Math.min(1,Math.max(0,(y-s.offsetTop)/(nx.offsetTop-s.offsetTop))):0;
+  const d0=+s.dataset.depth,d1=nx?+nx.dataset.depth:d0;const d=Math.round(d0+(d1-d0)*f);
+  const p=1-d/400;fill.style.height=(p*100)+'%';mark.style.bottom=(p*100)+'%';
+  val.textContent=d>0?'−'+d+' m':'SURFACE';
+  document.body.classList.toggle('lt',['cal','next','camp'].includes(s.id));
+  bt.textContent=i?(links.find(a=>a.dataset.for===s.id)?.textContent||''):'';
+  links.forEach(a=>a.classList.toggle('on',a.dataset.for===s.id))}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+/* arrow keys jump between sections */
+addEventListener('keydown',e=>{if(lb.classList.contains('open'))return;
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  const y=scrollY+5;let i=0;secs.forEach((s,k)=>{if(s.offsetTop<=y)i=k});
+  const t=secs[Math.max(0,Math.min(secs.length-1,i+(e.key==='ArrowLeft'?1:-1)))];t.scrollIntoView({behavior:RM?'auto':'smooth'})});
+
+/* viewer: only the visual, slides and video */
+const lb=document.querySelector('.lb'),stage=lb.querySelector('.stage'),cap=lb.querySelector('.lb-cap');let cur=null,si=0;
+function slide(s){return `<div class="sl">${s.k==='v'?`<video src="${M}${s.s}" poster="${M}${s.p}" muted loop playsinline controls></video>`:`<img src="${M}${s.s}" alt="">`}</div>`}
+function show(j){const sl=[...stage.querySelectorAll('.sl')];if(!sl.length)return;si=(j+sl.length)%sl.length;
+  sl.forEach((x,k)=>{x.classList.toggle('on',k===si);const v=x.querySelector('video');if(v){k===si?v.play().catch(()=>{}):v.pause()}});
+  stage.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k===si))}
+function open(id,ctx){const t=CAL[id];if(!t)return;cur={id,ctx};
+  document.querySelectorAll('main video').forEach(v=>v.pause());
+  const n=t.sl.length;
+  stage.innerHTML=n?t.sl.map(slide).join('')+(n>1?`<button class="sb p" aria-label="اسلاید قبل"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="sb n" aria-label="اسلاید بعد"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="dots">${t.sl.map(()=>'<i></i>').join('')}</div>`:'')
+    :`<div class="sl on"><div class="ph2 ${t.f==='reel'||t.f==='story'?'v':''}"><img src="../img/logo_light.png" alt=""><b>${esc(t.t)}</b><i>${esc(t.fm)} · در حال تولید</i></div></div>`;
+  cap.innerHTML=`<b>${esc(t.t)}</b><span>${esc(t.fm)} · ${esc(t.jd)} · ساعت ${esc(t.tm)}${n>1?' · '+fa(n)+' اسلاید':''}</span>`;
+  lb.classList.add('open');show(0);lb.querySelector('.lb-x').focus()}
+function close(){stage.querySelectorAll('video').forEach(v=>v.pause());stage.innerHTML='';lb.classList.remove('open');
+  if(cur){const b=document.querySelector(`[data-id="${cur.id}"],[data-open="${cur.id}"]`);b&&b.focus({preventScroll:true})}cur=null;onScroll()}
+function step(d){const L=CX[cur.ctx]||[cur.id],i=L.indexOf(cur.id);open(L[(i+d+L.length)%L.length],cur.ctx)}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.t');if(t){open(t.dataset.id,t.dataset.ctx);return}
+  const o=e.target.closest('[data-open]');if(o){open(o.dataset.open,'cal');return}
+  if(!lb.classList.contains('open'))return;
+  if(e.target.closest('.sb.p'))show(si-1);else if(e.target.closest('.sb.n'))show(si+1);
+  else if(e.target.closest('.lb-p'))step(-1);else if(e.target.closest('.lb-n'))step(1);
+  else if(e.target.closest('.lb-x')||e.target===lb||e.target.classList.contains('lb-in'))close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(si+1);else if(e.key==='ArrowRight')show(si-1)});
+let tx=0;stage.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+stage.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)show(si+(d<0?1:-1))});
+
+/* page tabs, months, channel filter, teaser parts */
+document.querySelector('.pf-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;
+  document.querySelectorAll('.grid .t').forEach(x=>x.hidden=!(f==='all'||x.dataset.f===f))});
+document.querySelector('.mt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.grid7').forEach(g=>g.hidden=g.dataset.m!==b.dataset.m)});
+document.querySelector('.cf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;
+  document.querySelectorAll('.ev').forEach(x=>x.hidden=!(f==='all'||x.dataset.ch===f))});
+const tz=document.getElementById('tz');
+document.querySelector('.tzp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  tz.poster=M+b.dataset.v+'_0_p.webp';tz.dataset.src=M+b.dataset.v+'_0.mp4';tz.src=tz.dataset.src;tz.play().catch(()=>{})});
+
+/* rising bubbles, fewer near the surface */
+(()=>{if(RM)return;const c=document.getElementById('bub'),x=c.getContext('2d');let W,H,B=[];
+  function rs(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio}
+  rs();addEventListener('resize',rs);
+  for(let i=0;i<46;i++)B.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.2,v:.0006+Math.random()*.0016,w:Math.random()*6.28});
+  function f(){x.clearRect(0,0,W,H);
+    const deep=1-Math.min(1,scrollY/(document.body.scrollHeight-innerHeight*1.8));
+    if(deep>.02){B.forEach(b=>{b.y-=b.v;b.w+=.02;if(b.y<-.02){b.y=1.02;b.x=Math.random()}
+      const px=(b.x+Math.sin(b.w)*.004)*W,py=b.y*H,r=b.r*devicePixelRatio;
+      x.beginPath();x.arc(px,py,r,0,6.28);x.strokeStyle=`rgba(190,235,240,${.35*deep})`;x.lineWidth=devicePixelRatio*.8;x.stroke()})}
+    requestAnimationFrame(f)}
+  f()})();
+
+</script>
+</body>
+</html>
